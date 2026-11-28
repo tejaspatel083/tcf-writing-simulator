@@ -7748,6 +7748,30 @@
             "document2": "S'il comporte des avantages certains, le voyage en solo n'est pas exempt d'inconvénients que l'on ne saurait négliger. Outre le sentiment de solitude qui peut parfois s'installer, l'absence d'un compagnon de route prive le voyageur d'un soutien précieux en cas d'imprévu ou de situation délicate. De plus, certaines activités comme l'exploration de sites reculés ou de régions au climat rude gagnent à être réalisées en groupe pour des raisons évidentes de sécurité. Enfin, partager ses découvertes et ses émotions avec un proche ou des amis demeure l'un des plaisirs uniques du voyage accompagné."
           }
         }
+      },
+      {
+        "combination": 862,
+        "combinationNumber": 60,
+        "tasks": {
+          "task1": {
+            "instruction": "Un évènement sportif aura lieu dans votre ville bientôt. Faites parvenir un message à vos amis pour les inviter (date, lieu, inscription, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez passé un cours de cuisine. Rédigez un article de blog pour décrire ce souvenir en indiquant les détails.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les achats en ligne",
+            "title": "Les achats en ligne",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Les achats en ligne ont des avantages comme gagner du temps. Les consommateurs trouvent facilement les produits, la disponibilité 24/24, l’argent provenant de tout le monde, etc.",
+            "document2": "Les magasins nous donnent la possibilité d’avoir un contact humain et une relation avec les vendeurs + possibilité de voir et de toucher ce qu’on veut… Les consommateurs favorisent l’achat traditionnel, visiter des magasins permet d’échanger des achats insatisfaisants et de communiquer avec les vendeurs."
+          }
+        }
       }
     ]
   },
