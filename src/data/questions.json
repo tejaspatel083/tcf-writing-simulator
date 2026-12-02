@@ -7773,6 +7773,80 @@
           }
         }
       }
+    ],
+    "Décembre": [
+      {
+        "combination": 863,
+        "combinationNumber": 1,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous organisez un anniversaire surprise pour votre ami(e) Karim. Écrivez un message à vos amis pour les inviter et leur expliquer l'organisation de la fête (date, lieu, cadeau, rôle de chacun, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez participé à un concours artistique (peinture, photographie, chant, danse, etc.). Sur votre blog, racontez votre expérience : comment s'est déroulé le concours, ce que vous avez ressenti et ce que cette expérience vous a apporté.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les salaires des sportifs professionnels : pour ou contre ?",
+            "title": "Les salaires des sportifs professionnels : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Les salaires des sportifs professionnels sont souvent critiqués, mais ils sont justifiés. Une carrière sportive est très courte : elle s'arrête en général avant 35 ans et peut prendre fin brutalement à cause d'une blessure. Pour arriver au plus haut niveau, ces athlètes s'entraînent tous les jours depuis l'enfance et font de nombreux sacrifices. De plus, ils rapportent des sommes énormes à leur club grâce aux billets, aux droits télévisés et aux sponsors. Il est donc normal qu'ils reçoivent une partie de cet argent.",
+            "document2": "Je trouve scandaleux qu'un footballeur gagne en un mois ce qu'une infirmière ou un enseignant gagne en toute une vie. Ces métiers sont pourtant essentiels à la société. Ces salaires démesurés donnent aussi une mauvaise image aux jeunes, qui rêvent de devenir riches et célèbres au lieu de poursuivre leurs études. Enfin, cet argent pourrait être mieux utilisé : il permettrait de financer le sport amateur, les équipements des quartiers et les clubs qui manquent de moyens."
+          }
+        }
+      },
+      {
+        "combination": 864,
+        "combinationNumber": 2,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous prévoyez de passer vos vacances en France. Vous écrivez un courriel à un hôtel pour réserver votre séjour. Précisez vos dates d’arrivée et de départ, le nombre de personnes et le type de chambre souhaité. Indiquez également vos préférences concernant les services de l’hôtel.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez récemment assisté à un spectacle. Vous rédigez un article sur votre blog pour raconter cette expérience. Présentez le spectacle, décrivez son déroulement et expliquez ce que vous avez particulièrement aimé.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "La lutte contre le réchauffement climatique",
+            "title": "La lutte contre le réchauffement climatique",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "« Pour lutter contre le réchauffement climatique, chacun doit modifier ses habitudes. Prendre moins souvent la voiture, réduire les voyages en avion ou acheter moins de produits neufs sont des gestes à la portée de nombreuses personnes. Même si une action individuelle semble limitée, elle peut avoir un effet lorsqu’elle est adoptée par des millions de citoyens. Nous ne pouvons pas simplement attendre que les gouvernements agissent à notre place. »\n\nÉmilie, 35 ans",
+            "document2": "« On demande beaucoup d’efforts aux citoyens, mais leurs choix dépendent aussi des solutions disponibles. Comment abandonner sa voiture lorsqu’il n’existe aucun transport en commun près de chez soi ? Selon moi, les gouvernements et les grandes entreprises doivent agir en priorité. Développer des transports accessibles, mieux isoler les bâtiments et transformer les modes de production permettrait de réduire les émissions à grande échelle. La bonne volonté individuelle ne suffit pas. »\n\nMarc, 48 ans"
+          }
+        }
+      },
+      {
+        "combination": 865,
+        "combinationNumber": 3,
+        "tasks": {
+          "task1": {
+            "instruction": "Rédigez un message pour inviter votre ami(e) à passer ses vacances dans votre ville en précisant les lieux et les endroits à visiter.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez participé à un concours pour gagner un séjour de deux semaines dans votre ville préférée. Le thème de ce concours est “Mon artiste préféré“. Écrivez un article de blog pour parler de votre artiste préféré.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "La chasse aux animaux : pour ou contre ?",
+            "title": "La chasse aux animaux : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "“Je suis de ceux qui n’arrivent pas à comprendre comment l’on peut prendre du plaisir à tuer des animaux. Je suis de ceux qui n’arrivent pas à comprendre comment on peut prétendre aimer la nature alors qu’on la détruit.” Gala, 29 ans",
+            "document2": "“Les gens chassent pour différentes raisons : la subsistance, le commerce, la conservation et l’aménagement de la faune, la protection de la propriété, l’exercice, le loisir et le prestige.” David, journaliste de la FRM"
+          }
+        }
+      }
     ]
   },
   "2024": {
