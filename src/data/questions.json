@@ -7846,6 +7846,222 @@
             "document2": "“Les gens chassent pour différentes raisons : la subsistance, le commerce, la conservation et l’aménagement de la faune, la protection de la propriété, l’exercice, le loisir et le prestige.” David, journaliste de la FRM"
           }
         }
+      },
+      {
+        "combination": 866,
+        "combinationNumber": 4,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous avez passé un week-end à la campagne. Écrivez un message à votre ami(e) pour lui décrire ce qui s’est passé.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Votre direction est à la recherche d’une salle pour la fête de fin d’année, capable d’accueillir 100 invités. Rédigez un message à la direction pour leur dire que vous avez trouvé un local idéal. (lieu, tarifs, services, etc.).",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Utilisation des nouvelles technologies dans les écoles : pour ou contre ?",
+            "title": "Utilisation des nouvelles technologies dans les écoles : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Jean : Je suis fermement convaincu que l’intégration des nouvelles technologies dans les écoles est cruciale pour préparer les élèves à un avenir numérique. Je pense que l’usage des tablettes et des ordinateurs stimule non seulement l’engagement des élèves mais enrichit également leur expérience éducative en leur offrant un accès facile à une variété de ressources, encourageant ainsi leur créativité et leur autonomie.",
+            "document2": "Sara : Je suis sceptique quant à l’usage intensif des technologies dans l’enseignement. Je crois que cela peut réduire les interactions humaines essentielles et favoriser une dépendance préoccupante aux écrans. À mon avis, les méthodes d’enseignement traditionnelles et le contact direct entre enseignants et élèves restent indispensables pour un développement équilibré et complet des compétences des jeunes."
+          }
+        }
+      },
+      {
+        "combination": 867,
+        "combinationNumber": 5,
+        "tasks": {
+          "task1": {
+            "instruction": "Un nouveau centre de loisirs vient d’ouvrir dans votre quartier. Vous écrivez un message à un(e) ami(e) pour lui proposer d’y aller ensemble. Présentez le centre, les activités qui vous intéressent et les détails pratiques de votre sortie.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez participé à une journée durant laquelle les habitants de votre quartier pouvaient échanger des objets et des services sans utiliser d’argent. Sur votre blog, racontez cette expérience, expliquez ce que vous avez échangé et donnez votre avis sur cette initiative.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les consultations médicales à distance",
+            "title": "Les consultations médicales à distance",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "« Depuis que je peux consulter mon médecin à distance, mon quotidien est plus simple. Pour renouveler une ordonnance ou discuter de résultats d’analyses, je n’ai plus besoin de me déplacer ni de prendre une demi-journée de congé. C’est aussi une solution pratique pour les personnes qui vivent loin d’un cabinet médical. Lorsque la situation le permet, je trouve que ce service facilite vraiment l’accès aux soins. »\nCamille, 38 ans",
+            "document2": "« Je préfère les consultations en cabinet. À travers un écran, le médecin ne peut pas toujours examiner correctement son patient. Certaines personnes peuvent aussi avoir du mal à décrire leurs symptômes ou à utiliser les outils numériques. Enfin, je trouve que les échanges sont moins personnels à distance. Pour moi, la consultation médicale doit rester avant tout une rencontre en face à face. »\nLaurent, 56 ans"
+          }
+        }
+      },
+      {
+        "combination": 868,
+        "combinationNumber": 6,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous avez déménagé dans une nouvelle ville il y a un mois. Rédigez un courriel à votre ami Léo pour lui donner de vos nouvelles. Dans votre message, décrivez votre appartement, le quartier, la ville, ainsi que les activités que vous avez découvertes.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez assisté à une fête traditionnelle, dans votre pays ou à l’étranger. Rédigez un article pour votre blog dans lequel vous décrirez cette fête. Expliquez également pourquoi vous avez apprécié cet événement.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les Parcs Zoologiques : Pour Ou Contre ?",
+            "title": "Les Parcs Zoologiques : Pour Ou Contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Les zoos présentent de nombreux avantages, y compris pour les espèces en voie de disparition. Les animaux y sont bien soignés. Les études démontrent que les taux de reproduction ont augmenté grâce aux programmes menés dans les zoos, contribuant ainsi à la sauvegarde de certaines espèces.",
+            "document2": "Les animaux sauvages ne devraient pas être confinés dans des zoos, car cela ne correspond pas à leur habitat naturel. Il décrit les zoos comme des prisons pour les animaux, citant l’exemple d’ours polaires maintenus dans des environnements où la température atteint 15 degrés. Enfin, les animaux nécessitent un environnement naturel et la liberté."
+          }
+        }
+      },
+      {
+        "combination": 869,
+        "combinationNumber": 7,
+        "tasks": {
+          "task1": {
+            "instruction": "Salut,\n\nTu as commencé ton nouveau travail ! C’est comment ? Tu es content(e) ?\n\nAli\n\nVous répondez à votre ami Ali. Dans votre message, vous décrivez votre nouveau travail (lieu, collègues, etc.) et vous donnez vos impressions.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "INFOS FAMILLES\n\nVivre avec une personne\nâgée : comment faire ?\n\nNotre site cherche des témoignages.\n\nVous avez vécu avec une personne âgée. Vous racontez votre expérience.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les cours de langues en ligne",
+            "title": "Les cours de langues en ligne",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Apprendre une langue en ligne grâce à Internet, c'est possible et cela donne de bons résultats ! Contrairement aux cours classiques, on peut apprendre quand on veut : les cours sont disponibles tout le temps. Cela permet de mieux organiser sa journée. On n'a pas non plus besoin de faire des kilomètres pour aller dans une école de langues. On peut apprendre de son salon, de son bureau ou même d'un café près de chez soi ! Cela permet aussi de faire des économies.",
+            "document2": "Cela semble facile d'apprendre une langue en ligne, mais ce n'est pas possible pour tout\nle monde. En effet, il faut avoir une bonne connexion à Internet et un outil numérique adapté (ordinateur, smartphone, tablette) pour apprendre en ligne. De plus, il faut être très\nautonome pour être capable d'apprendre seul : il est difficile de se mettre au travail chez soi et de rester motivé quand on n'a pas l'aide d'un professeur et de collègues. Dans ces conditions, on peut se décourager et abandonner très vite."
+          }
+        }
+      },
+      {
+        "combination": 870,
+        "combinationNumber": 8,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous voulez changer la décoration de votre appartement (meubles, peinture, objets, etc.). Vous écrivez un message à un(e) ami(e). Vous lui décrivez votre projet et vous lui demandez de vous aider.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "\"Ecole De Musique !\nCours Gratuits, Concerts, Jeux.\nRendez-Vous Vendredi, À partir de 9 Heures\"\nVous avez participé à cet évènement. Vous écrivez à vos amis pour raconter votre\nexpérience et vous donnez votre opinion sur cette journée.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Faut-il faire ses courses dans des petits magasins ou dans des supermarchés ?",
+            "title": "Faut-il faire ses courses dans des petits magasins ou dans des supermarchés ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Le supermarché est très pratique ; on y trouve une grande variété de produits, tous à portée de main. Vous pouvez garer votre voiture dans le parking et faire le tour des rayons pour acheter tout ce dont vous avez besoin : fruits, légumes, fromages, viandes, boissons... De plus, les supermarchés offrent plusieurs marques pour un même produit, tout en proposant régulièrement des promotions et des remises.",
+            "document2": "ASSOCIATION POUR LA SAUVEGARDE DES PETITS COMMERCES\nLe défi « Février sans supermarché » a été créé pour limiter la superpuissance des supermarchés et, par conséquent, permettre aux petits commerces de survivre et de réaliser des chiffres d'affaires plus conséquents. Ce défi consiste à boycotter les supermarchés pendant une durée d'un mois, en faisant toutes ses courses dans les épiceries de quartier. Le client aura tout à gagner : il bénéficiera non seulement de produits frais de meilleure qualité, mais aura également l'opportunité de papoter avec les voisins."
+          }
+        }
+      },
+      {
+        "combination": 871,
+        "combinationNumber": 9,
+        "tasks": {
+          "task1": {
+            "instruction": "Je cherche un endroit pour déjeuner en plein air ce week-end. Qu’est-ce que tu me proposes ?\nÀ bientôt, Barbara Vous répondez à votre amie Barbara en décrivant le lieu (parc, jardin, terrasse, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez visité un nouveau pays pendant vos vacances. Sur un site internet, racontez votre\nexpérience et donnez votre opinion sur ce pays.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L’Utilisation du Plastique, Pour ou Contre",
+            "title": "L’Utilisation du Plastique, Pour ou Contre",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Franck soutient l’utilisation limitée du plastique, soulignant son importance dans de\nnombreux secteurs, notamment les secteurs médical et alimentaire. Pour lui, le plastique est\nvital pour la conservation des aliments et la stérilisation des équipements médicaux. Il prône\nune utilisation responsable et le recyclage, mais reconnaît que certains usages du plastique\nsont indispensables pour la société moderne.",
+            "document2": "Amicha s’oppose fermement à l’utilisation du plastique, mettant en avant son impact\nenvironnemental dévastateur. Elle soutient que les déchets plastiques polluent les océans et\nles écosystèmes, causant des dommages irréparables. Amicha milite pour des alternatives\nécologiques et durables, insistant sur l’urgence de renoncer au plastique pour protéger\nl’environnement et la santé publique."
+          }
+        }
+      },
+      {
+        "combination": 872,
+        "combinationNumber": 10,
+        "tasks": {
+          "task1": {
+            "instruction": "Écrivez un message à votre ami(e) qui souhaite suivre des cours de langue dans votre école. Donnez les détails spécifiques pour aider votre ami(e) à faire son choix. (lieu, tarifs, types de cours disponibles, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous travaillez dans une association qui aide les personnes âgées. Rédigez un article de blog pour raconter vos expériences et convaincre d’autres personnes de rejoindre l’association.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les animaux de compagnie pour les enfants, pour ou contre ?",
+            "title": "Les animaux de compagnie pour les enfants, pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Offrir un animal de compagnie à un enfant présente de nombreux avantages, comme le soulignent beaucoup de psychologues. Pour des enfants qui n’ont pas des frères et/ou des sœurs, l’animal est un compagnon qui leur évitera la solitude. Grâce à lui, un enfant prendra confiance en lui et il apprendra vite qu’un animal est un être vivant qui a besoin d’attention et de respect. En sa présence, l’enfant se sentira en sécurité et pourra agir de manière autonome, sans l’aide de ses parents.",
+            "document2": "Beaucoup d’enfants demandent, un jour ou l’autre, un animal à leurs parents, le plus souvent un chien ou un chat. Mais même si vous avez envie de faire plaisir à votre enfant, il vaut mieux réfléchir sérieusement avant d’acheter un animal domestique. L’animal devient un nouveau membre de la famille et représente un engagement sur de nombreuses années. Or, avoir un animal coûte souvent très cher, et c’est une grande responsabilité. On ne peut pas le traiter comme un jouet que l’on met à la poubelle quand l’enfant s’en désintéresse."
+          }
+        }
+      },
+      {
+        "combination": 873,
+        "combinationNumber": 11,
+        "tasks": {
+          "task1": {
+            "instruction": "« Salut, Comment ça va ? Alors, comment est la nouvelle université ? Est-ce que les étudiants sont sympas ? Comment sont les profs ? À bientôt. Alex »",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez décidé de ne plus utiliser votre réseau social préféré (Instagram, Facebook, etc.). Vous écrivez à vos amis pour leur raconter cette expérience et expliquer pourquoi vous avez pris cette décision",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Photo sur le CV : pour ou contre ?",
+            "title": "Photo sur le CV : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Aujourd’hui, certains candidats mettent une photo sur leur CV, d’autres non. Il faudrait interdire les photos sur les CV pour éviter les discriminations et les injustices. Selon une étude menée par des spécialistes de l’emploi, cette pratique est inutile. L’étude révèle que les employeurs prêtent plus attention à l’expérience professionnelle (32%) et aux diplômes (15%) qu’à l’apparence physique. Seulement 2% des employeurs commencent la lecture d’un CV par la photo. C’est une statistique surprenante, surtout quand on connaît l’importance que certaines personnes accordent à leur apparence physique.",
+            "document2": "La question de la photo sur le CV divise les employeurs. Pour certains, la photo permet de mieux se représenter la personne avant de la rencontrer. De plus, une photo peut aider à se souvenir d’un candidat lorsqu’un grand nombre de CV sont reçus. Pour d’autres, cela dépend du poste : pour des métiers d’accueil, par exemple, il peut être pertinent d’inclure une photo. Cependant, elle doit toujours être professionnelle pour donner une impression positive."
+          }
+        }
+      },
+      {
+        "combination": 874,
+        "combinationNumber": 12,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous habitez dans un grand appartement et vous recherchez un colocataire. Décrivez le type de colocation que vous proposez ainsi que les caractéristiques de votre appartement",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Une troupe de théâtre s'est installée dans votre ville, et vous avez assisté à l'un de ses spectacles. Rédigez un article de blog pour décrire cette expérience.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L'influence de la publicité sur les enfants : pour ou contre ?",
+            "title": "L'influence de la publicité sur les enfants : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Une étude a révélé que les enfants sont constamment exposés à de nombreuses publicités, que ce soit à la télévision, dans les magazines ou sur Internet, et ce, dans des endroits vulnérables à l’influence publicitaire. Les enfants sont particulièrement ciblés par des publicités pour des produits alimentaires peu sains, des jouets, des jeux vidéo et autres produits, ce qui peut influencer leurs choix de consommation et leurs demandes envers leurs parents.",
+            "document2": "Un article de recherche publié dans une revue scientifique souligne que les enfants ont des capacités cognitives limitées pour comprendre et interpréter les messages publicitaires, et qu’ils ne sont généralement pas conscients du caractère persuasif de la publicité. Toutefois, d’autres facteurs tels que l’éducation parentale, les influences sociales et culturelles ont un rôle plus important dans les choix de consommation des enfants que la publicité elle-même."
+          }
+        }
       }
     ]
   },
