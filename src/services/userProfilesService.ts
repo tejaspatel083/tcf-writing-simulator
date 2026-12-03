@@ -2,7 +2,7 @@ import { ExamResult, ExamCombination, TaskKey } from '../types/exam';
 import { SavedMistake, CefrLevel, AIEvaluation } from '../types/aiEvaluation';
 import { getSupabase } from '../lib/supabase';
 import { mapScoreToTcfCanadaLevels, evaluateTcfSubmissionWithGemini } from './geminiEvaluator';
-import { normalizeCategory, saveEvaluationMistakes } from '../utils/mistakesStorage';
+import { normalizeCategory, saveEvaluationMistakes, getMasteredMistakeKeys, getMistakeFingerprint } from '../utils/mistakesStorage';
 import { isOwnerEmail, ADMIN_EMAIL } from './adminService';
 import questionsData from '../data/questions.json';
 
@@ -129,6 +129,8 @@ export function mapSupabaseRowToExamResult(row: any): ExamResult {
  */
 export function extractMistakesFromSubmissions(subs: ExamResult[]): SavedMistake[] {
   const mistakes: SavedMistake[] = [];
+  const masteredKeys = getMasteredMistakeKeys();
+
   subs.forEach((sub, sIdx) => {
     if (sub.aiEvaluation && sub.aiEvaluation.tasks) {
       const taskKeys: TaskKey[] = ['task1', 'task2', 'task3'];
@@ -140,6 +142,14 @@ export function extractMistakesFromSubmissions(subs: ExamResult[]): SavedMistake
             const orig = (m.original_text || m.original || m.error || m.erreur || m.text || '').trim();
             const corr = (m.corrected_text || m.correction || m.corrected || m.correct || '').trim();
             if (orig || corr) {
+              const fp = getMistakeFingerprint({
+                submission_id: sub.id,
+                task_key: tKey,
+                original_text: orig,
+                corrected_text: corr
+              });
+              if (masteredKeys.has(fp)) return;
+
               mistakes.push({
                 id: `mst_${sub.id || sIdx}_${tKey}_${mIdx}`,
                 category: normalizeCategory(m.category || m.type || 'Grammaire'),

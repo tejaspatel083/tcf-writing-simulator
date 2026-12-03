@@ -3,6 +3,64 @@ import { ExamResult, TaskKey } from '../types/exam';
 import { getStoredSubmissions } from './storage';
 
 export const MISTAKES_STORAGE_KEY = 'tcf_saved_mistakes_v1';
+export const MASTERED_MISTAKES_KEY = 'tcf_mastered_mistakes_v1';
+
+export function getMistakeFingerprint(m: {
+  submission_id?: string;
+  task_key?: string;
+  original_text?: string;
+  corrected_text?: string;
+}): string {
+  return [
+    (m.submission_id || '').trim(),
+    (m.task_key || '').trim(),
+    (m.original_text || '').trim().toLowerCase(),
+    (m.corrected_text || '').trim().toLowerCase()
+  ].join('||');
+}
+
+export function getMasteredMistakeKeys(): Set<string> {
+  try {
+    const raw = localStorage.getItem(MASTERED_MISTAKES_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? new Set(parsed) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+export function markMistakeMastered(m: {
+  submission_id?: string;
+  task_key?: string;
+  original_text?: string;
+  corrected_text?: string;
+}): void {
+  try {
+    const keys = getMasteredMistakeKeys();
+    keys.add(getMistakeFingerprint(m));
+    localStorage.setItem(MASTERED_MISTAKES_KEY, JSON.stringify(Array.from(keys)));
+  } catch (e) {
+    console.error('Error marking mistake mastered:', e);
+  }
+}
+
+export function markAllMistakesMastered(
+  mistakes: Array<{
+    submission_id?: string;
+    task_key?: string;
+    original_text?: string;
+    corrected_text?: string;
+  }>
+): void {
+  try {
+    const keys = getMasteredMistakeKeys();
+    mistakes.forEach((m) => keys.add(getMistakeFingerprint(m)));
+    localStorage.setItem(MASTERED_MISTAKES_KEY, JSON.stringify(Array.from(keys)));
+  } catch (e) {
+    console.error('Error marking all mistakes mastered:', e);
+  }
+}
 
 export const CANONICAL_CATEGORIES = [
   'Orthographe / Accents',

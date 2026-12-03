@@ -5,7 +5,9 @@ import {
   CanonicalCategory,
   CATEGORY_INFO,
   deleteStoredMistake,
-  clearAllStoredMistakes
+  clearAllStoredMistakes,
+  markMistakeMastered,
+  markAllMistakesMastered
 } from '../utils/mistakesStorage';
 import { useLanguage } from '../context/LanguageContext';
 import {
@@ -78,7 +80,12 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
   // Delete a single mistake
   const handleDeleteMistake = (id: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    const updated = deleteStoredMistake(id);
+    const target = mistakes.find((m) => m.id === id);
+    if (target) {
+      markMistakeMastered(target);
+    }
+    deleteStoredMistake(id);
+    const updated = mistakes.filter((m) => m.id !== id);
     onMistakesChange(updated);
   };
 
@@ -90,6 +97,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
         : 'Voulez-vous vraiment effacer toutes les fautes enregistrées de votre carnet ?'
     );
     if (!confirmed) return;
+    markAllMistakesMastered(mistakes);
     clearAllStoredMistakes();
     onMistakesChange([]);
   };
