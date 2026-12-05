@@ -8062,6 +8062,78 @@
             "document2": "Un article de recherche publié dans une revue scientifique souligne que les enfants ont des capacités cognitives limitées pour comprendre et interpréter les messages publicitaires, et qu’ils ne sont généralement pas conscients du caractère persuasif de la publicité. Toutefois, d’autres facteurs tels que l’éducation parentale, les influences sociales et culturelles ont un rôle plus important dans les choix de consommation des enfants que la publicité elle-même."
           }
         }
+      },
+      {
+        "combination": 875,
+        "combinationNumber": 13,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous avez reçu ce message de votre ami Thomas : « Salut ! Je ne connais pas bien la culture et les traditions de ton pays. Peux-tu me parler d’une grande fête célébrée chez toi ? À bientôt ! » Consigne : Répondez-lui en décrivant une fête importante de votre pays.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez assisté à un festival de cinéma. Vous avez vu plusieurs films. Sur votre site personnel, vous racontez le film que vous avez préféré. Vous expliquez votre choix.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Que pensez-vous des maisons de retraite?",
+            "title": "Que pensez-vous des maisons de retraite?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "J’habite dans un pays où il y a très peu de maisons de retraite. Ici, quand une personne âgée ne peut plus être autonome, elle habite avec les générations plus jeunes, et dans l’ensemble, cela ne pose pas de problèmes majeurs. Il nous paraît étrange de confier nos parents ou grands-parents à des personnes qu’ils ne connaissent pas.",
+            "document2": "Beaucoup de gens critiquent les maisons de retraite, pourtant c’est une bonne solution d’accueil pour les personnes âgées ! D’abord, pour lutter contre l’isolement puisqu’elles sont entourées de personnes de leur âge à la maison de retraite. Ensuite, pour les soins et les services médicaux offerts dans ce type d’établissement. Enfin, parce que c’est pratique et rassurant pour leurs enfants et petits-enfants. Malheureusement, ce type de logement reste encore trop cher pour certains."
+          }
+        }
+      },
+      {
+        "combination": 876,
+        "combinationNumber": 14,
+        "tasks": {
+          "task1": {
+            "instruction": "le journal ” Bienvenue” compte publier un article qui parle des habitants de notre ville. Écrivez nous un message qui sera diffusé dans ce numéro. Vous êtes récemment installé dans cette ville, et il vous est demandé de vous présenter et décrire ensuite tous vos lieux préférés au sein de cette ville.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous venez d’assister au concert de votre artiste favori. Vous écrivez un article sur votre blog personnel, pour partager cette expérience et inciter vos amis et les autres à assister à son prochain concert.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les Jeux Vidéo : Pour ou contre ?",
+            "title": "Les Jeux Vidéo : Pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "les enfants, jusqu’à l’âge de l’adolescence, jouent d’une manière régulière aux jeux vidéo et à force, ils peuvent développer des pensée négatives et des comportements agressifs. En effet, une étude récente, menée sur des enfants âgés de 9 à 18 ans jouant fréquemment aux jeux vidéo, a révélé que le fait de jouer à des jeux de violence augmente considérablement un comportement agressif. Et selon Diego Gentil, ce phénomène est inévitable quelque soit le degré de vigilance des parents!",
+            "document2": "On parle tout le temps des effets négatifs des jeux vidéo, mais ces derniers peuvent également avoir quelques avantages pour le fonctionnement du cerveau et pour la santé d’une manière générale. si on prend, par exemple, leur rapport pour le cerveau, les jeux vidéo permettent d’améliorer plusieurs fonctions cognitives telles que l’amélioration de la concentration, de la création et de la capacité d’analyse. Ceci peut paraitre évident, dans la mesure où lorsqu’on y joue, on doit toujours trouver."
+          }
+        }
+      },
+      {
+        "combination": 877,
+        "combinationNumber": 15,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous avez envie de passer une journée avec votre ami(e). Vous écrivez à votre ami(e). Vous l'invitez et vous décrivez le programme de la journée (heure, lieu du rendez-vous, activités, etc.)",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Dans le cadre de votre travail, vous avez participé à une journée de formation professionnelle. Votre entreprise vous demande d'écrire un article pour partager cette expérience avec vos collègues. Vous présentez cette journée et vous expliquez ce que vous en avez pensé.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "La colocation : Pour ou contre ?",
+            "title": "La colocation : Pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Il y a ceux qui aiment les plateaux télé et ceux qui ne supportent pas de manger tout seuls. Pour ces derniers, le mieux est la colocation. En effet, vivre en colocation permet d'avoir de réels moments d'échange, que ce soit pendant les repas ou à d'autres moments, par exemple en jouant à des jeux de société. Autre élément important, la vaisselle et toutes les autres tâches ménagères se font aussi à plusieurs. Vivre avec d'autres personnes permet d'ouvrir son esprit, de découvrir d'autres façons de vivre, de créer des liens uniques, de partager des expériences et de se rendre des services l'un l'autre.\n\nD'après etudiant.aujourdhui.fr",
+            "document2": "Il peut être difficile de vivre en colocation quand, certains soirs, vous aimeriez bien vous retrouver au calme et seul. Vous devrez également accepter le fait de recevoir des amis qui ne sont pas forcément les vôtres, et veiller à ce que les tours du ménage soient bien respectés, au lieu de devoir tout faire vous-même (ou de laisser l'autre tout faire à votre place). Autrement dit, vous allez devoir vous montrer diplomate sur bien des points. À moins, bien entendu, de tomber sur le colocataire parfait.\n\nD'après nrj.fr"
+          }
+        }
       }
     ]
   },
