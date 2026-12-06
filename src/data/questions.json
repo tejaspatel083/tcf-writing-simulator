@@ -8134,6 +8134,30 @@
             "document2": "Il peut être difficile de vivre en colocation quand, certains soirs, vous aimeriez bien vous retrouver au calme et seul. Vous devrez également accepter le fait de recevoir des amis qui ne sont pas forcément les vôtres, et veiller à ce que les tours du ménage soient bien respectés, au lieu de devoir tout faire vous-même (ou de laisser l'autre tout faire à votre place). Autrement dit, vous allez devoir vous montrer diplomate sur bien des points. À moins, bien entendu, de tomber sur le colocataire parfait.\n\nD'après nrj.fr"
           }
         }
+      },
+      {
+        "combination": 878,
+        "combinationNumber": 16,
+        "tasks": {
+          "task1": {
+            "instruction": "Rédigez un message à vos amis pour les inviter à votre soirée d’anniversaire et expliquez comment vous allez l’organiser.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Dans votre blog, racontez votre expérience d’études à l’étranger.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les outils électroniques (téléphone, ordinateur, tablette) : êtes-vous pour ou contre ?",
+            "title": "Les outils électroniques (téléphone, ordinateur, tablette) : êtes-vous pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Les outils électroniques sont très utiles dans notre vie quotidienne. Grâce au téléphone, à l’ordinateur et à la tablette, nous pouvons communiquer rapidement, faire des recherches et apprendre facilement. Ils aident aussi les étudiants à étudier en ligne et à accéder à plusieurs informations. De plus, ces outils permettent de gagner du temps et de faciliter le travail dans différents domaines.",
+            "document2": "Les outils électroniques présentent aussi des inconvénients. Leur utilisation excessive peut provoquer une dépendance et réduire la communication avec la famille et les amis. Ils peuvent également causer des problèmes de santé comme la fatigue des yeux ou le manque de sommeil. Enfin, les élèves passent parfois trop de temps sur les jeux ou les réseaux sociaux au lieu d’étudier."
+          }
+        }
       }
     ]
   },
