@@ -7876,12 +7876,12 @@
         "combinationNumber": 5,
         "tasks": {
           "task1": {
-            "instruction": "Un nouveau centre de loisirs vient d’ouvrir dans votre quartier. Vous écrivez un message à un(e) ami(e) pour lui proposer d’y aller ensemble. Présentez le centre, les activités qui vous intéressent et les détails pratiques de votre sortie.",
+            "instruction": "CONCOURS\n\nÉcrivez la meilleure description de votre quartier (activités, vie locale, environnement...) !\n\nUn repas au restaurant sera offert au gagnant ou à la gagnante !\n\nSur ce site Internet, vous participez au jeu organisé par votre ville. Vous décrivez votre quartier et vous expliquez ce que vous aimez.",
             "minWords": 60,
             "maxWords": 120
           },
           "task2": {
-            "instruction": "Vous avez participé à une journée durant laquelle les habitants de votre quartier pouvaient échanger des objets et des services sans utiliser d’argent. Sur votre blog, racontez cette expérience, expliquez ce que vous avez échangé et donnez votre avis sur cette initiative.",
+            "instruction": "Vous avez participé à l’événement « Une journée sans voiture » organisé par votre ville pour limiter la pollution. Sur le site Internet de la ville, vous écrivez un message pour raconter votre expérience et donner votre avis sur cet événement.",
             "minWords": 120,
             "maxWords": 150
           },
@@ -7890,8 +7890,8 @@
             "title": "Les consultations médicales à distance",
             "minWords": 120,
             "maxWords": 180,
-            "document1": "« Depuis que je peux consulter mon médecin à distance, mon quotidien est plus simple. Pour renouveler une ordonnance ou discuter de résultats d’analyses, je n’ai plus besoin de me déplacer ni de prendre une demi-journée de congé. C’est aussi une solution pratique pour les personnes qui vivent loin d’un cabinet médical. Lorsque la situation le permet, je trouve que ce service facilite vraiment l’accès aux soins. »\nCamille, 38 ans",
-            "document2": "« Je préfère les consultations en cabinet. À travers un écran, le médecin ne peut pas toujours examiner correctement son patient. Certaines personnes peuvent aussi avoir du mal à décrire leurs symptômes ou à utiliser les outils numériques. Enfin, je trouve que les échanges sont moins personnels à distance. Pour moi, la consultation médicale doit rester avant tout une rencontre en face à face. »\nLaurent, 56 ans"
+            "document1": "Diana, 43 ans : « Je suis très contente de pouvoir organiser mes rendez-vous chez le médecin à distance. Un ordinateur, une caméra et une bonne connexion me permettent de le voir plus souvent qu’avant. En effet, j’habite très loin du cabinet et, en plus, je ne conduis pas. J’évite ainsi le temps perdu dans les transports en commun et dans la salle d’attente, c’est beaucoup plus pratique pour mon organisation. La consultation en ligne permet de régler beaucoup de problèmes, et c’est toujours plus agréable de rester à la maison quand on est malade. »",
+            "document2": "Colette, 89 ans : « J’ai essayé plusieurs fois les rendez-vous en ligne avec mon médecin. Malheureusement, je n’arrive pas très bien à utiliser mon ordinateur ou ma tablette. Les nouvelles technologies, c’est difficile pour les personnes de mon âge ! De plus, je préfère le contact avec mon médecin. Je suis sa patiente depuis plus de 40 ans. Pour moi, aller chez mon médecin c’est un peu comme si j’allais voir un ami que je connais depuis longtemps. En plus, il connaît très bien tous mes problèmes de santé et cela me permet de sortir et de discuter. »"
           }
         }
       },
@@ -8156,6 +8156,78 @@
             "maxWords": 180,
             "document1": "Les outils électroniques sont très utiles dans notre vie quotidienne. Grâce au téléphone, à l’ordinateur et à la tablette, nous pouvons communiquer rapidement, faire des recherches et apprendre facilement. Ils aident aussi les étudiants à étudier en ligne et à accéder à plusieurs informations. De plus, ces outils permettent de gagner du temps et de faciliter le travail dans différents domaines.",
             "document2": "Les outils électroniques présentent aussi des inconvénients. Leur utilisation excessive peut provoquer une dépendance et réduire la communication avec la famille et les amis. Ils peuvent également causer des problèmes de santé comme la fatigue des yeux ou le manque de sommeil. Enfin, les élèves passent parfois trop de temps sur les jeux ou les réseaux sociaux au lieu d’étudier."
+          }
+        }
+      },
+      {
+        "combination": 879,
+        "combinationNumber": 17,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous allez passer un an en France. Vous cherchez un logement. Vous envoyez un courriel à un(e) ami(e) pour demander de l’aide. Vous donnez toutes les informations nécessaires (dates, personnes, budget, type de logement, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous rentrez d’un voyage à l’étranger. Vous écrivez à un(e) ami(e) francophone. Vous lui racontez comment s’est passé votre séjour. Vous lui expliquez pourquoi vous avez aimé le pays pour lui donner envie de le découvrir.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Parler de sa vie privée sur les réseaux sociaux : bonne ou mauvaise idée ?",
+            "title": "Parler de sa vie privée sur les réseaux sociaux : bonne ou mauvaise idée ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Pour les parents d’adolescents, le partage sur Internet de tous les événements de la vie privée, importants ou banals, ressemble à un mauvais rêve. Ils trouvent leurs enfants naïfs car ils se montrent sur Internet en donnant des informations personnelles qui pourraient un jour avoir des conséquences graves, par exemple influencer un futur employeur ou être utilisées contre eux. Cela pourrait aussi mettre leur identité en danger si quelqu’un avait l’idée d’utiliser les détails de leur vie privée avec une intention malhonnête.",
+            "document2": "Nous vivons dans une société numérique où rien n’est caché. Les réseaux sur Internet (sociaux, professionnels, …) permettent à tout le monde de consulter nos informations personnelles et suivre nos activités quotidiennes. Pour quelqu’un qui maîtrise ces outils, ils deviennent la source de belles et nombreuses opportunités. C’est un moyen, par exemple, de se faire connaître. À l’aide d’articles, d’images ou de commentaires, chacun peut se présenter sur le Net et ainsi mettre en valeur sa personnalité, son travail ou ses compétences."
+          }
+        }
+      },
+      {
+        "combination": 880,
+        "combinationNumber": 18,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous allez déménager. Des amis ont accepté de vous aider. Vous leur rédigez un message collectif pour leur expliquer comment le déménagement va se passer (lieu, horaires, durée, trajet, tâches à faire, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Un site internet propose au public un concours sur le thème « Votre plus belle fête, racontez-la-nous ». Vous participez au concours. Dans votre texte, vous racontez comment s’est passée cette fête (anniversaire, fête traditionnelle, etc.) et vous expliquez quel souvenir vous en gardez.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "La place du travail dans notre vie",
+            "title": "La place du travail dans notre vie",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Le travail est au centre de notre vie. Dès l’enfance, un adulte nous pose la question : « Qu’est-ce que tu veux faire quand tu seras grand ? ». Le travail devrait être synonyme de réussite et de satisfaction, mais il est trop souvent synonyme de fatigue et d’emprisonnement. Aujourd’hui, beaucoup pensent que l’on ne passe pas assez de temps avec sa famille, ses amis. Il est urgent de revoir la place occupée par le travail dans notre société. Certains pensent que travailler moins permettrait d’avoir plus de temps libre pour mieux vivre.",
+            "document2": "Certaines personnes ont décidé d’arrêter de travailler pour changer de mode de vie. Pourtant, aujourd’hui, travailler, c’est exister. La question « Qu’est-ce que tu fais dans la vie ? » revient souvent lors d’une première rencontre. Elle prouve que l’emploi fait partie de notre identité. D’après le spécialiste Jean Daniel Remond, la vie en entreprise est très importante. Les contacts quotidiens, les réseaux, les amitiés, l’impression d’être utile, mais aussi les difficultés, tout cela contribue à construire notre personnalité et notre identité."
+          }
+        }
+      },
+      {
+        "combination": 881,
+        "combinationNumber": 19,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous voulez visiter Paris. Vous écrivez un courriel à votre ami(e) parisien(ne). Vous expliquez votre projet (période, durée, participants, etc.) et vous demandez des conseils sur les lieux touristiques, le logement et les moyens de transports.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez vu une émission de télévision qui vous a intéressé(e). Vous publiez un message pour vos amis francophones sur votre blog. Dans votre message, vous décrivez l’émission de télévision vue et vous expliquez pourquoi vous avez été intéressé(e).",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Le logement intergénérationnel : pour ou contre ?",
+            "title": "Le logement intergénérationnel : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "« J’habite chez une femme âgée qui me loue une chambre avec sanitaires privés et kitchenette à 200 euros par mois seulement. En échange, je la conduis en voiture à ses différentes activités (chorale, aquagym…), je l’aide à faire ses courses et j’entretiens le jardin. Surtout, elle est rassurée de ne pas vivre seule.\n\nMême si je tiens à garder une certaine distance, je me suis attachée à elle. Nous avons trouvé nos marques et j’aimerais vivre chez elle jusqu’à la fin de mes études. »",
+            "document2": "« Ça fait 3 mois que j’habite un logement intergénérationnel. Au début j’ai été ravie, c’est vrai qu’il y a des avantages (le logement n’est pas cher et souvent de bonne qualité). Mais très vite j’ai eu du mal à le supporter. J’habite avec une femme âgée qui perd la mémoire et qui n’est plus capable de tenir la maison propre. Sa famille, qui n’habite pas dans la région, me demande beaucoup de services comme faire le ménage ou la cuisine. Et je n’ai plus assez de temps pour mes études. »"
           }
         }
       }
