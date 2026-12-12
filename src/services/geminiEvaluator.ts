@@ -279,7 +279,8 @@ CRITICAL EVALUATION RULES:
 3. STRICT SCORING REFLECTION:
    - Frequent basic grammar/spelling/accent errors MUST pull the score down to A1-B1 (0-9/20). Do not grant unearned B2 or C1!
    - 0 words / blank: task score MUST BE 0/20, level "A1", clb "< CLB 4", mistakes [].
-4. C1-C2 MODEL ANSWERS (STRICT WORD COUNTS):
+4. B2-C1 MODEL ANSWERS (NATURAL, ACHIEVABLE MEDIUM-HIGH LEVEL — STRICT WORD COUNTS):
+   - Write the model answer at a clear, natural B2-C1 level (well-structured, accurate grammar, good connectors, easy for students to understand and learn from — avoid overly obscure C2 vocabulary).
    - Task 1: 60-120 words (friendly email).
    - Task 2: 120-150 words (3 paragraphs).
    - Task 3: 120-180 words (title, synthesis, argument).
@@ -369,7 +370,7 @@ OUTPUT RFC 8259 JSON SCHEMA:
   promptContent += `   - Keep "original_text" and "corrected_text" to the erroneous snippet (1 to 5 words max). Never quote entire sentences.\n`;
   promptContent += `   - If there are multiple errors in a sentence, break each one down into a separate, individual mistake item.\n`;
   promptContent += `   - All mistake "explanation" values MUST be written 100% IN ENGLISH ONLY (explain French grammar/spelling rule clearly in English).\n`;
-  promptContent += `4. MODEL ANSWER WORD COUNT COMPLIANCE IS STRICTLY MANDATORY:\n`;
+  promptContent += `4. B2-C1 MODEL ANSWER WORD COUNT COMPLIANCE IS STRICTLY MANDATORY (keep vocabulary clear & natural B2-C1 level):\n`;
   promptContent += `   - Task 1 c1_c2_model_answer: 60 to 120 words (target 80-100 words).\n`;
   promptContent += `   - Task 2 c1_c2_model_answer: 120 to 150 words (target 130-145 words). NEVER exceed 150 words!\n`;
   promptContent += `   - Task 3 c1_c2_model_answer: 120 to 180 words (target 140-165 words). NEVER exceed 180 words!\n`;

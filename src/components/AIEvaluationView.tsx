@@ -344,10 +344,12 @@ export const AIEvaluationView: React.FC<AIEvaluationViewProps> = ({
               <div>
                 <h4 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
                   <span>💎</span>
-                  <span>{t('Réponse modèle — Niveau C1 - C2')}</span>
+                  <span>{language === 'en' ? 'Model Answer — B2 - C1 Level' : 'Réponse modèle — Niveau B2 - C1'}</span>
                 </h4>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  {t('Exemple enrichi au niveau C1/C2 respectant les consignes et le format officiel.')}
+                  {language === 'en'
+                    ? 'Clear B2/C1 example following official instructions and word-count limits.'
+                    : 'Exemple clair au niveau B2/C1 respectant les consignes et le format officiel.'}
                 </p>
               </div>
 

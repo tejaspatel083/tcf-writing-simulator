@@ -6,6 +6,7 @@ import { DashboardBentoLayout } from './DashboardBentoLayout';
 import { DashboardAnalytics } from './DashboardAnalytics';
 import { MistakesView } from './MistakesView';
 import { mapScoreToTcfCanadaLevels } from '../services/geminiEvaluator';
+import { getSupabase } from '../lib/supabase';
 import { useLanguage } from '../context/LanguageContext';
 import {
   ArrowLeft,
@@ -54,6 +55,70 @@ export const CandidateInspector: React.FC<CandidateInspectorProps> = ({
   const [batchEvaluating, setBatchEvaluating] = useState<boolean>(false);
   const [batchProgress, setBatchProgress] = useState<string | null>(null);
   const [evalError, setEvalError] = useState<string | null>(null);
+
+  // Admin grant free pass state
+  const [grantPlanTier, setGrantPlanTier] = useState<string>('3_months');
+  const [grantingPass, setGrantingPass] = useState<boolean>(false);
+  const [grantStatusMsg, setGrantStatusMsg] = useState<string | null>(null);
+  const [candidatePassInfo, setCandidatePassInfo] = useState<{
+    planTier: string;
+    proExpiresAt: string | null;
+    daysLeft: number | null;
+  } | null>(null);
+
+  useEffect(() => {
+    const fetchCandidatePass = async () => {
+      const client = getSupabase();
+      if (!client || !candidate.id) return;
+      const { data } = await client
+        .from('profiles')
+        .select('plan_tier, pro_expires_at')
+        .eq('id', candidate.id)
+        .maybeSingle();
+      if (data) {
+        const exp = data.pro_expires_at ? new Date(data.pro_expires_at) : null;
+        const isActive = Boolean(exp && exp > new Date());
+        const daysLeft =
+          isActive && exp
+            ? Math.max(1, Math.ceil((exp.getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+            : null;
+        setCandidatePassInfo({
+          planTier: data.plan_tier || 'free',
+          proExpiresAt: data.pro_expires_at || null,
+          daysLeft,
+        });
+      }
+    };
+    fetchCandidatePass();
+  }, [candidate.id, grantStatusMsg]);
+
+  const handleGrantPass = async () => {
+    const client = getSupabase();
+    if (!client) return;
+    setGrantingPass(true);
+    setGrantStatusMsg(null);
+    try {
+      const { data, error } = await client.functions.invoke('admin-grant-pass', {
+        body: {
+          targetUserId: candidate.id,
+          targetEmail: candidate.email,
+          planTier: grantPlanTier,
+        },
+      });
+      if (error || !data?.success) {
+        throw new Error(error?.message || data?.message || 'Failed to update pass.');
+      }
+      setGrantStatusMsg(
+        grantPlanTier === 'free'
+          ? 'Reverted user to Free plan.'
+          : `Granted ${grantPlanTier.replace('_', ' ')} Pro Pass!`
+      );
+    } catch (err: any) {
+      setGrantStatusMsg(err?.message || 'Deploy admin-grant-pass Edge Function first.');
+    } finally {
+      setGrantingPass(false);
+    }
+  };
 
   const handleEvaluateSingle = async (sub: ExamResult) => {
     if (!sub.id) return;
@@ -261,10 +326,24 @@ export const CandidateInspector: React.FC<CandidateInspectorProps> = ({
               <p className="text-xs sm:text-sm font-medium text-slate-500 mt-1 truncate">
                 {candidate.email}
               </p>
-              <div className="text-[11px] text-slate-400 mt-0.5 flex items-center gap-2">
+              <div className="text-[11px] text-slate-400 mt-0.5 flex items-center gap-2 flex-wrap">
                 <span>{t('Inscrit le')} {new Date(candidate.createdAt).toLocaleDateString()}</span>
                 <span>•</span>
                 <span>{t('Dernière session :')} {candidate.lastActiveDate || '—'}</span>
+                {candidatePassInfo && (
+                  <>
+                    <span>•</span>
+                    <span className={`px-2 py-0.5 rounded-full font-bold ${
+                      candidatePassInfo.daysLeft !== null
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : 'bg-slate-100 text-slate-600 border border-slate-200'
+                    }`}>
+                      {candidatePassInfo.daysLeft !== null
+                        ? `${candidatePassInfo.planTier.replace('_', ' ').toUpperCase()} • ${candidatePassInfo.daysLeft} days left (Exp: ${new Date(candidatePassInfo.proExpiresAt!).toLocaleDateString()})`
+                        : 'Free Tier'}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -294,6 +373,41 @@ export const CandidateInspector: React.FC<CandidateInspectorProps> = ({
               <span className="text-base font-black text-amber-600">{mistakes.length}</span>
               <span className="block text-[10px] font-semibold text-slate-400">{t('identifiées')}</span>
             </div>
+          </div>
+        </div>
+
+        {/* Admin: Grant Free Pass Control */}
+        <div className="mt-4 pt-4 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs font-bold text-slate-700 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-blue-600" />
+            <span>Admin: Grant Free Pro Pass</span>
+            {grantStatusMsg && (
+              <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+                {grantStatusMsg}
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <select
+              value={grantPlanTier}
+              onChange={(e) => setGrantPlanTier(e.target.value)}
+              className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700"
+            >
+              <option value="1_month">1 Month Free</option>
+              <option value="3_months">3 Months Free</option>
+              <option value="6_months">6 Months Free</option>
+              <option value="1_year">1 Year Free</option>
+              <option value="lifetime">Lifetime Free</option>
+              <option value="free">Revoke (Free)</option>
+            </select>
+            <button
+              type="button"
+              onClick={handleGrantPass}
+              disabled={grantingPass}
+              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
+            >
+              {grantingPass ? 'Updating...' : 'Apply Pass'}
+            </button>
           </div>
         </div>
 
