@@ -8230,6 +8230,54 @@
             "document2": "« Ça fait 3 mois que j’habite un logement intergénérationnel. Au début j’ai été ravie, c’est vrai qu’il y a des avantages (le logement n’est pas cher et souvent de bonne qualité). Mais très vite j’ai eu du mal à le supporter. J’habite avec une femme âgée qui perd la mémoire et qui n’est plus capable de tenir la maison propre. Sa famille, qui n’habite pas dans la région, me demande beaucoup de services comme faire le ménage ou la cuisine. Et je n’ai plus assez de temps pour mes études. »"
           }
         }
+      },
+      {
+        "combination": 882,
+        "combinationNumber": 20,
+        "tasks": {
+          "task1": {
+            "instruction": "La bibliothèque de votre ville organise une rencontre avec un écrivain. Écrivez un message à votre ami(e) pour l’inviter à cet événement.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez participé à un événement nommé “La semaine du goût”. Écrivez un article de blog pour raconter cette expérience.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L’art Urbain : Pour Ou Contre ?",
+            "title": "L’art Urbain : Pour Ou Contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Grâce à l’art, la curiosité des citadins est attisée dans l’espace urbain. Que ce soit par une peinture ou un spectacle de rue, l’atmosphère éphémère ainsi créée offre une interaction entre des artistes peu connus et un public hétéroclite, parfois peu habitué à côtoyer cette forme d’art. Les villes d’aujourd’hui n’ont plus la même vocation que celles d’hier. Plus qu’un lieu de résidence, la ville se réinvente, s’enrichit de la diversité de sa population, s’agence différemment et s’ouvre sur le monde. Les espaces verts se créent et les murs se parent de couleurs grâce au street art. Cela débouche sur des lieux où la qualité de vie est privilégiée, tout en respectant la nature et l’environnement.",
+            "document2": "Mais à une plus large échelle, cela n’est pas aussi évident. Les graffitis peuvent être perçus comme une dégradation de la communauté, une pollution visuelle ou une preuve de la rupture sociale. On les considère comme du vandalisme qui défigure les biens publics. Le débat sur les avantages et les inconvénients des graffitis fait rage parmi les artistes, les législateurs et les membres de la communauté."
+          }
+        }
+      },
+      {
+        "combination": 883,
+        "combinationNumber": 21,
+        "tasks": {
+          "task1": {
+            "instruction": "Écrivez un message à votre ami(e) pour lui décrire le programme de vos prochaines vacances (lieu, date, activités, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Écrivez un article de blog sur un évènement auquel vous avez assisté récemment (festival, cérémonie, fête, etc.).",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Le vélo en ville",
+            "title": "Le vélo en ville",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Quand on parle de vélo, on pense systématiquement à deux choses : sport et loisir. On oublie souvent que c’est avant tout un mode de déplacement personnel et professionnel. En ville, c’est un moyen de transport rapide et déstressant puisqu’il permet d’éviter les interminables embouteillages aux heures de pointe. Se rendre au travail tout en faisant du sport, c’est joindre l’utile à l’agréable.",
+            "document2": "Avec tous les accidents de la route observés annuellement, sortir son vélo pour se déplacer avec en ville peut être très dangereux. En effet, avec la densité importante de véhicules, le non-respect du Code de la route et le manque de pistes cyclables, pratiquer du vélo en zone urbaine présente de vrais risques d’accident. De plus, faire du vélo de nos jours, c’est s’exposer à des gaz d’échappement toxiques et nocifs pour la santé humaine."
+          }
+        }
       }
     ]
   },
