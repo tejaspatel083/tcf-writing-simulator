@@ -545,7 +545,12 @@ OUTPUT RFC 8259 JSON SCHEMA:
     let taskFeedback = rawTask?.general_feedback || '';
     let taskFeedbackEn = rawTask?.general_feedback_en || '';
 
-    // Enforce word count limit on C1/C2 model answer
+    // Enforce strict min and max word count limits on B2/C1 model answer
+    const minWordsMap: Record<TaskKey, number> = {
+      task1: 60,
+      task2: 120,
+      task3: 120
+    };
     const maxWordsMap: Record<TaskKey, number> = {
       task1: 120,
       task2: 150,
@@ -553,8 +558,11 @@ OUTPUT RFC 8259 JSON SCHEMA:
     };
     let modelAnswer = (rawTask?.c1_c2_model_answer || '').trim();
     if (modelAnswer) {
+      const minW = minWordsMap[tKey] || 120;
       const maxW = maxWordsMap[tKey] || 150;
-      const currentWords = countFrenchWords(modelAnswer);
+      let currentWords = countFrenchWords(modelAnswer);
+
+      // 1. Trim if above maximum
       if (currentWords > maxW) {
         const sentences = modelAnswer.match(/[^.!?]+[.!?]+(?:\s+|$)/g) || [];
         let accumulated = '';
@@ -568,6 +576,33 @@ OUTPUT RFC 8259 JSON SCHEMA:
         }
         if (accumulated.trim()) {
           modelAnswer = accumulated.trim();
+          currentWords = countFrenchWords(modelAnswer);
+        }
+      }
+
+      // 2. Pad with natural French concluding sentences if below minimum
+      if (currentWords < minW) {
+        const paddingSentences: Record<TaskKey, string[]> = {
+          task1: [
+            "N'hésite pas à me donner de tes nouvelles dès que tu auras un moment.",
+            "Je reste à ta disposition si tu souhaites en discuter davantage très bientôt."
+          ],
+          task2: [
+            "En somme, cette expérience marquante m'a permis de tirer des leçons précieuses et d'enrichir ma réflexion personnelle.",
+            "Avec le recul, je réalise à quel point ce moment a contribué à mon évolution et à mon ouverture d'esprit."
+          ],
+          task3: [
+            "En conclusion, il apparaît essentiel de concilier ces différents points de vue afin d'aboutir à une solution équilibrée et durable.",
+            "C'est grâce à une réflexion collective et nuancée que notre société pourra relever ces défis avec succès."
+          ]
+        };
+
+        for (const pad of paddingSentences[tKey] || paddingSentences.task2) {
+          if (countFrenchWords(modelAnswer) >= minW) break;
+          const candidate = `${modelAnswer} ${pad}`.trim();
+          if (countFrenchWords(candidate) <= maxW) {
+            modelAnswer = candidate;
+          }
         }
       }
     }
