@@ -279,11 +279,11 @@ CRITICAL EVALUATION RULES:
 3. STRICT SCORING REFLECTION:
    - Frequent basic grammar/spelling/accent errors MUST pull the score down to A1-B1 (0-9/20). Do not grant unearned B2 or C1!
    - 0 words / blank: task score MUST BE 0/20, level "A1", clb "< CLB 4", mistakes [].
-4. B2-C1 MODEL ANSWERS (NATURAL, ACHIEVABLE MEDIUM-HIGH LEVEL — STRICT WORD COUNTS):
+4. B2-C1 MODEL ANSWERS (NATURAL, ACHIEVABLE MEDIUM-HIGH LEVEL — STRICT MINIMUM & MAXIMUM WORD COUNTS):
    - Write the model answer at a clear, natural B2-C1 level (well-structured, accurate grammar, good connectors, easy for students to understand and learn from — avoid overly obscure C2 vocabulary).
-   - Task 1: 60-120 words (friendly email).
-   - Task 2: 120-150 words (3 paragraphs).
-   - Task 3: 120-180 words (title, synthesis, argument).
+   - Task 1: STRICTLY between 75 and 105 words (official range 60-120 words, friendly email). NEVER under 60 or over 120!
+   - Task 2: STRICTLY between 128 and 145 words (official range 120-150 words, 3 paragraphs). NEVER under 120 or over 150!
+   - Task 3: STRICTLY between 135 and 165 words (official range 120-180 words, title, synthesis, argument). NEVER under 120 or over 180!
 
 OUTPUT RFC 8259 JSON SCHEMA:
 {
@@ -371,10 +371,10 @@ OUTPUT RFC 8259 JSON SCHEMA:
   promptContent += `   - If there are multiple errors in a sentence, break each one down into a separate, individual mistake item.\n`;
   promptContent += `   - All mistake "explanation" values MUST be written 100% IN ENGLISH ONLY (explain French grammar/spelling rule clearly in English).\n`;
   promptContent += `4. B2-C1 MODEL ANSWER WORD COUNT COMPLIANCE IS STRICTLY MANDATORY (keep vocabulary clear & natural B2-C1 level):\n`;
-  promptContent += `   - Task 1 c1_c2_model_answer: 60 to 120 words (target 80-100 words).\n`;
-  promptContent += `   - Task 2 c1_c2_model_answer: 120 to 150 words (target 130-145 words). NEVER exceed 150 words!\n`;
-  promptContent += `   - Task 3 c1_c2_model_answer: 120 to 180 words (target 140-165 words). NEVER exceed 180 words!\n`;
-  promptContent += `   You must count words and ensure the model answers do NOT exceed the maximum limit under any circumstances!\n`;
+  promptContent += `   - Task 1 c1_c2_model_answer: MUST be 75 to 105 words (strictly within 60-120 words).\n`;
+  promptContent += `   - Task 2 c1_c2_model_answer: MUST be 128 to 145 words (strictly within 120-150 words). NEVER under 120 words and NEVER over 150 words!\n`;
+  promptContent += `   - Task 3 c1_c2_model_answer: MUST be 135 to 165 words (strictly within 120-180 words). NEVER under 120 words and NEVER over 180 words!\n`;
+  promptContent += `   Count every French word carefully before outputting so the model answer is NEVER below the minimum or above the maximum!\n`;
   promptContent += `5. Keep the student's original_text, corrected_text, and c1_c2_model_answer in French.\n`;
   promptContent += `6. Output strictly standard RFC 8259 JSON. Do NOT escape single quotes (\\') in French text (write "c'est", "l'écriture", never "c\\'est"). Ensure all strings are strictly valid JSON.\n`;
   promptContent += `Please evaluate the active task(s) and output ONLY the valid JSON response.`;
