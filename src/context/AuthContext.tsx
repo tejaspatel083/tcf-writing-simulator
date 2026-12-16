@@ -263,10 +263,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.removeItem('tcf_local_user_email');
       localStorage.removeItem('tcf_demo_user');
       localStorage.removeItem('tcf_remembered_email');
-      // Clear Supabase session tokens from storage so re-init doesn't revive old session
+      localStorage.removeItem('tcf_exam_submissions_v1');
+      localStorage.removeItem('tcf_saved_mistakes_v1');
+      localStorage.removeItem('tcf_mastered_mistakes_v1');
+      // Clear Supabase session tokens and per-submission caches from storage
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const key = localStorage.key(i);
-        if (key && (key.startsWith('sb-') || key.includes('supabase.auth.token'))) {
+        if (
+          key &&
+          (key.startsWith('sb-') ||
+            key.includes('supabase.auth.token') ||
+            key.startsWith('tcf_ai_eval_'))
+        ) {
           localStorage.removeItem(key);
         }
       }
