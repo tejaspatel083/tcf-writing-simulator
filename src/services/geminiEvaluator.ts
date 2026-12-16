@@ -415,7 +415,7 @@ OUTPUT RFC 8259 JSON SCHEMA:
       // Try up to 2 attempts for 503 high demand transient spikes
       for (let attempt = 0; attempt < 2; attempt++) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 14000);
+        const timeoutId = setTimeout(() => controller.abort(), 28000);
 
         try {
           const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${currentKey}`;
@@ -493,7 +493,7 @@ OUTPUT RFC 8259 JSON SCHEMA:
           }
         } catch (err: any) {
           clearTimeout(timeoutId);
-          lastError = err?.name === 'AbortError' ? `Timeout après 14s avec ${modelName}` : (err?.message || 'Erreur réseau');
+          lastError = err?.name === 'AbortError' ? `Timeout après 28s avec ${modelName}` : (err?.message || 'Erreur réseau');
           console.warn(`[Gemini Failover] Key #${keyIdx + 1} failed:`, lastError);
           break;
         }
