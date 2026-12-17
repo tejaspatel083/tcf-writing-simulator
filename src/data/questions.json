@@ -8374,6 +8374,198 @@
             "document2": "Mehdi, 27 ans : « On ne choisit pas sa famille, mais on choisit ses amis. Mes amis partagent mes passions, mes idées et ma façon de voir la vie. Avec eux, je peux parler de tout, même de sujets que je n’ose pas aborder avec mes parents. Depuis que j’ai quitté mon pays pour mes études, ce sont eux qui sont devenus ma deuxième famille. Pour moi, l’amitié est un lien aussi fort que le sang, et parfois même plus solide. »"
           }
         }
+      },
+      {
+        "combination": 888,
+        "combinationNumber": 23,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous avez commandé un objet sur Internet et après réception du colis, vous constatez que l’objet est cassé. Rédigez un e-mail au service clientèle pour signaler le problème, décrivez le dommage de l’objet et précisez ce que vous attendez comme solution.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez visité une exposition de votre artiste préféré. Rédigez un article exprimant votre expérience lors de la visite. Décrivez ce que vous avez vu et vos impressions.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Les Devoirs À La Maison : pour ou contre ?",
+            "title": "Les Devoirs À La Maison : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Selon des associations de parents d’élèves, les devoirs à la maison sont utiles, car ils permettent aux élèves d’apprendre à organiser leur temps de manière autonome. Pour les parents, les devoirs sont un lien quotidien avec l’école. Même s’il est parfois difficile de suivre les devoirs après une journée de travail fatigante, ils apprécient ce moment partagé avec leurs enfants parce que ceux-ci sont contents que leurs parents s’intéressent à eux. C’est valorisant !",
+            "document2": "Nous protestons depuis longtemps contre les devoirs à la maison pour plusieurs raisons. Personne n’a jamais prouvé leur utilité pour améliorer les résultats des élèves. Beaucoup de parents ont peu de temps pour encadrer les devoirs de leurs enfants et certains parents ne savent pas le faire. Quant aux élèves, ceux qui ont réussi les exercices en classe perdent leur temps à les faire à la maison. Ceux qui ne sont pas aidés à la maison ne réussissent toujours pas, ils sont défavorisés. C’est pourquoi nous pensons qu’il faut supprimer les devoirs à la maison."
+          }
+        }
+      },
+      {
+        "combination": 889,
+        "combinationNumber": 24,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous avez trouvé un nouveau travail. Vous écrivez à votre amie Francophone pour lui\nannoncer la bonne nouvelle. Vous décrivez votre poste, vos collègues et votre lieu de\ntravail.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Une étudiante qui à 19 ans veut aller à l’étranger pour les études. Elle demande aux internautes du forum de partager leurs expériences et vous avez fait un an à l’étranger. Parlez- lui de votre expérience (décrire le séjour à l’étranger, les activités…).",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L’aide Aux Personnes Pauvres",
+            "title": "L’aide Aux Personnes Pauvres",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Marie, 58 ans :J’ai pris l’habitude, depuis des années maintenant, de donner un peu de mon temps et de mon argent afin d’aider les personnes vivant dans la précarité extrême, surtout ceux qui vivent sans abri en période hivernale. Pour our moi, c’est un devoir d’aider et de contribuer afin que ces personnes puissent vivre le ou des normalement possible. En assistant des pauvres ou des associations, on se sent utile au sein d’une société qui devient de plus en plus impitoyable.",
+            "document2": "Paul 63, ans :Pour aider les personnes vivant dans la précarité, on doit s’investir davantage dans des associations caritatives. Personnellement, c’est ce que je fais, je suis bénévole dans une association située dans mon quartier. Elle a pour principal but, aider les sans-abris à trouver un logement et un travail afin qu’ils vivent le plus normalement possible. Cette action est plus bénéfique à long terme car elle permet de les rendre autonomes."
+          }
+        }
+      },
+      {
+        "combination": 890,
+        "combinationNumber": 25,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous souhaitez louer un appartement pour vos vacances du 15 au 22 juillet. Vous écrivez au propriétaire pour vous présenter, lui préciser les dates et le nombre de personnes, lui demander des informations (prix, équipements, situation du logement) et savoir si l’appartement est disponible.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous tenez un blog sur la vie professionnelle. Vous rédigez un article pour présenter le métier que vous aimez : vous expliquez en quoi il consiste, pourquoi il vous plaît, les qualités qu’il demande et vous donnez des conseils à ceux qui voudraient l’exercer.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L’agriculture en ville : pour ou contre ?",
+            "title": "L’agriculture en ville : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Nadia, 34 ans, membre d’un jardin communautaire : « Depuis trois ans, je cultive des tomates, des herbes et des courgettes sur un terrain partagé au cœur de mon quartier. Pour moi, l’agriculture en ville est une vraie solution d’avenir. D’abord, elle permet de manger des légumes frais, cultivés à quelques mètres de chez soi, sans transport ni emballage. Ensuite, elle rapproche les gens : au jardin, je rencontre des voisins de tous les âges et de toutes les origines, et nous échangeons nos conseils et nos récoltes. Enfin, les potagers et les toits verts rafraîchissent les villes, attirent les insectes et les oiseaux et rendent nos quartiers plus agréables. Les villes doivent encourager ces projets au lieu de tout bétonner. »",
+            "document2": "Marc, 52 ans, agriculteur : « Je comprends l’enthousiasme pour les jardins urbains, mais soyons réalistes : la ville n’est pas faite pour produire de la nourriture. Les sols y sont souvent pollués, l’air est chargé de gaz d’échappement et l’espace coûte cher. Un potager sur un toit ne nourrira jamais une famille toute l’année ; c’est un loisir, pas une véritable agriculture. Pendant ce temps, les terrains disponibles en ville manquent pour construire des logements, dont les habitants ont réellement besoin. Produire des aliments, c’est notre métier, en campagne, avec de vraies terres et de vraies machines. Plutôt que d’investir dans des fermes de quartier, il vaudrait mieux soutenir les agriculteurs locaux et améliorer les marchés de producteurs en ville. »"
+          }
+        }
+      },
+      {
+        "combination": 891,
+        "combinationNumber": 26,
+        "tasks": {
+          "task1": {
+            "instruction": "Écrivez un message dans le journal de votre université pour rechercher un partenaire\navec qui faire du sport.\n(60 mots minimum/120 mots maximum)",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Écrivez dans un article de blog pour raconter votre arrivée dans un pays étranger en\ndonnant vos impressions.\n(120 mots minimum/150 mots maximum)",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Rôle de la télévision dans l’éducation des enfants.",
+            "title": "Rôle de la télévision dans l’éducation des enfants.",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "La télévision est un outil de communication et de divertissement largement répandu\ndans notre société moderne. Son influence est incontestable, tant sur les individus\nque sur la culture en général. Elle permet de diffuser des informations, d’offrir des\ndivertissements variés et de favoriser la diffusion de la culture. La télévision est\nprésente dans de nombreux foyers et constitue une source d’information et de\ndivertissement accessibles à tous. Grâce à sa portée et à sa capacité à toucher un\nlarge public, la télévision joue un rôle important dans la transmission des\nconnaissances et la sensibilisation aux enjeux sociaux.",
+            "document2": "La télévision peut également présenter certains inconvénients. Les émissions\ntélévisées peuvent parfois véhiculer des stéréotypes, des préjugés et des valeurs\ndiscutables. De plus, le temps passé devant la télévision peut réduire le temps\nconsacré à d’autres activités plus enrichissantes, telles que la lecture, les interactions\nsociales ou la pratique d’un sport. Il est important de faire preuve de discernement et\nde réguler l’exposition à la télévision, en particulier pour les enfants, afin de préserver\nun équilibre sain entre les différentes formes d’apprentissage et de divertissement."
+          }
+        }
+      },
+      {
+        "combination": 892,
+        "combinationNumber": 27,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous avez récemment déménagé dans une nouvelle ville. Invitez votre ami(e) à venir passer les vacances chez vous.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "\"Que pensez-vous de l’installation d’une télévision dans la chambre ?\"\n\nPartagez votre avis dans un article de blog.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L'organisation des événements sportifs",
+            "title": "L'organisation des événements sportifs",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "L’État devrait organiser de grands événements sportifs comme les Jeux Olympiques, la Coupe du Monde ou la Coupe d’Afrique. Ces compétitions sont des occasions uniques de mettre en valeur notre culture et d’attirer l’attention du monde entier. Elles favorisent aussi l’économie en créant des emplois et en modernisant les infrastructures, ce qui profite à long terme à toute la population.",
+            "document2": "Il faut dire que ces grands événements sportifs représentent des dépenses considérables pour l’État. Au lieu d’investir dans des compétitions coûteuses, je pense que les fonds publics devraient être prioritairement alloués à des secteurs essentiels comme la santé et l’éducation. De plus, de nombreux pays ayant accueilli ces événements se sont retrouvés endettés, sans bénéfices réels pour leurs citoyens."
+          }
+        }
+      },
+      {
+        "combination": 893,
+        "combinationNumber": 28,
+        "tasks": {
+          "task1": {
+            "instruction": "Votre ami souhaite commencer à faire du sport. Rédigez un message pour lui recommander une salle de sport située dans votre quartier (localisation, tarifs, types d’activités, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez participé à un événement qui vous a marqué (anniversaire, mariage, etc.). Racontez votre souvenir en décrivant ce qui vous a le plus marqué.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "La lecture pour les enfants.",
+            "title": "La lecture pour les enfants.",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Avec l’avancée technologique et les produits high-tech qui envahissent de plus en plus notre quotidien, nos enfants oublient la lecture et s’intéressent davantage aux jeux vidéo, aux sports, à la musique… Contrairement à nous, les adultes, dont beaucoup d’entre nous ont lu des milliers de pages, la génération actuelle est toujours occupée par les réseaux sociaux et le gaming ou prend du plaisir à pratiquer du sport qui attire davantage de jeunes grâce aux stars internationales du football, du tennis, de l’athlétisme… alors avec tout ça, pourquoi devons-nous forcer les enfants à lire un bouquin ? Et comme le dit un proverbe, ‘’le goût de la lecture ne peut pas s’imposer’’… il faut laisser l’enfant choisir ce qu’il veut lire et surtout ne pas l’obliger à lire quand il n’en a pas envie.",
+            "document2": "L’amour de la lecture se transmet de génération en génération bien que, ces dernières années, on ne trouve plus beaucoup de bouquins entre les mains des enfants, laissant la place aux smartphones et aux tablettes. En apprenant à lire régulièrement, l’enfant acquiert le langage plus aisément tout en développant sa capacité d’audition et de concentration. De plus, et pour prendre du plaisir ensemble, les parents peuvent consacrer quotidiennement 10 minutes à leurs enfants pour lire des bouquins ; une activité qui renforcera à coup sûr la complicité parent-enfant."
+          }
+        }
+      },
+      {
+        "combination": 894,
+        "combinationNumber": 29,
+        "tasks": {
+          "task1": {
+            "instruction": "Je suis votre amie Anna et je compte passer un weekend dans ta ville. Donnez-moi des informations sur les moyens de transport pour explorer la ville. Répondez à Anna dans un message.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez assisté à une fête de voisins du quartier, écrivez un blog pour montrer pourquoi vous avez aimé cette fête.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L’utilisation des distributeurs automatiques au sein des établissements scolaires, pour ou contre ?",
+            "title": "L’utilisation des distributeurs automatiques au sein des établissements scolaires, pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Opinion 1 : “Je suis en faveur des distributeurs de boissons dans les lycées. Premièrement, ils offrent une commodité supplémentaire pour les élèves, notamment pour ceux qui n’ont pas le temps de passer à la cafétéria pendant les pauses. Deuxièmement, s’ils sont bien gérés, ces distributeurs peuvent offrir une gamme de\nboissons saines, comme de l’eau, du jus de fruits pur et des boissons aux fruits sans sucre ajouté. Ces distributeurs peuvent être une source de revenus supplémentaire pour l’école, qui peut être réinvestie dans l’amélioration des infrastructures ou des\nprogrammes scolaires.”",
+            "document2": "“Je suis contre l’installation de distributeurs de boissons dans les lycées. Ma principale préoccupation est liée à la santé des élèves. Malheureusement, beaucoup de ces distributeurs sont remplis de boissons sucrées et de sodas qui contribuent à l’obésité infantile et à d’autres problèmes de santé comme le diabète. Même les jus de fruits, qui peuvent sembler sains, contiennent souvent beaucoup de sucre. Les écoles devraient être des lieux qui encouragent des habitudes alimentaires saines et je crains que la présence de ces distributeurs n’encourage une consommation excessive de boissons sucrées.”"
+          }
+        }
+      },
+      {
+        "combination": 895,
+        "combinationNumber": 30,
+        "tasks": {
+          "task1": {
+            "instruction": "L’été est arrivé ! Je vous propose de faire un pique-nique samedi prochain. Connaissez-vous un endroit sympa pour les enfants et les adultes où nous pouvons tous nous retrouver ? Bisous, à bientôt.\nLéa”\n\nVous acceptez l’invitation de Léa et vous lui proposez un endroit pour organiser le pique-nique. Vous décrivez le lieu et expliquez quelles sont les activités possibles.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "“Salut, tu vas bien ? Nous avons deux semaines de vacances en janvier. Nous allons venir visiter ton pays. Nous cherchons à visiter des sites historiques et à découvrir des plats nouveaux. Qu’est-ce que tu nous conseilles ?\nAaron & Perla”\n\nVous répondez à Aaron et Perla pour leur faire des propositions et justifiez votre choix en racontant vos dernières vacances.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Manger à l’Extérieur ou Chez Soi ?",
+            "title": "Manger à l’Extérieur ou Chez Soi ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Aïcha, jeune célibataire française de 28 ans, refuse de prendre ses repas seule chez elle. « Me retrouver avec un plateau repas devant la télé, non merci ! Vivre à Lyon me donne la possibilité de dîner à l’extérieur, où je veux et à n’importe quelle heure. Pourquoi m’en priver ? Je trouve aussi génial de pouvoir partager des moments de convivialité avec tous mes amis, ce qui est impossible dans mon petit appartement. Et puis, c’est vrai, peu de gens de ma génération ont la patience et le talent de préparer des petits plats maison. »",
+            "document2": "Laura, mère de famille de 45 ans, déclare : « Dîner au restaurant est un luxe que je peux rarement m’offrir avec mon salaire de vendeuse. Bien sûr, j’aimerais parfois éviter de faire la cuisine et pouvoir sortir au restaurant, mais pour une famille de cinq personnes, la dépense est énorme ! Et puis je trouve que la qualité des plats servis dans les restaurants est très moyenne. Le rapport qualité-prix n’est pas toujours au rendez-vous. Au moins, en mangeant à la maison, je sais ce qu’il y a dans mon assiette. »"
+          }
+        }
       }
     ]
   },
