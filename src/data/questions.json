@@ -8566,6 +8566,54 @@
             "document2": "Laura, mère de famille de 45 ans, déclare : « Dîner au restaurant est un luxe que je peux rarement m’offrir avec mon salaire de vendeuse. Bien sûr, j’aimerais parfois éviter de faire la cuisine et pouvoir sortir au restaurant, mais pour une famille de cinq personnes, la dépense est énorme ! Et puis je trouve que la qualité des plats servis dans les restaurants est très moyenne. Le rapport qualité-prix n’est pas toujours au rendez-vous. Au moins, en mangeant à la maison, je sais ce qu’il y a dans mon assiette. »"
           }
         }
+      },
+      {
+        "combination": 896,
+        "combinationNumber": 31,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous voulez organiser une fête. Écrivez un message à vos amis pour les inviter et leur demander de vous aider à l’organiser (lieu, date, thème, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez participé à une compétition sportive, racontez votre expérience sur un site internet et donnez votre avis (lieu, date, organisation).",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Menus sans viande à la cantine scolaire",
+            "title": "Menus sans viande à la cantine scolaire",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "De plus en plus d’écoles décident de mettre en place un menu sans viande dans les cantines, au moins deux fois par semaine. Certaines études ont montré que les enfants consomment trop de protéines animales. C’est donc une question de santé : les écoles ont choisi de remplacer la viande par d’autres produits (soja, céréales, légumes), moins gras et utiles à la croissance des enfants. Ces menus sans viande à la cantine reviennent moins cher aux familles. Cette idée plaît beaucoup aux parents comme aux enfants.",
+            "document2": "La décision de supprimer la viande dans les cantines ne plaît pas à tout le monde. En effet, c’est un produit cher : la cantine est le seul endroit où les enfants de familles en difficulté peuvent manger. Les producteurs locaux de viande sont également mécontents : une partie de leur production est réservée aux cantines, il s’agit donc d’une perte financière. Enfin, beaucoup d’enfants interrogés déclarent tout de même préférer les steaks de bœuf aux steaks de soja qui, selon eux, ont peu de goût."
+          }
+        }
+      },
+      {
+        "combination": 897,
+        "combinationNumber": 32,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous allez déménager à Nice, en France. Vous écrivez un message sur le site\nd’une agence immobilière. Vous donnez les informations nécessaires\n(superficie, budget, nombre de pièces, etc).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous avez commencé à prendre des cours dans une école de langues. Vous\nenvoyez un message à vos amis pour leur raconter comment s’est passée\nvotre première semaine. Parlez de votre impression sur l’école et sur vos\ncours.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Caméras de surveillance : pour ou contre ?",
+            "title": "Caméras de surveillance : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "De nos jours, il y a de plus en plus de caméras de surveillance dans les villes. La vidéosurveillance est\nappréciée par les Français car cela leur donne un sentiment de sécurité. D’après un sondage, 75 %\nd’entre eux sont pour le développement de la vidéosurveillance. Ils seraient d’accord pour être filmés,\nmais seulement dans l’espace public : la rue, les magasins ou encore les transports. Cependant, ils\nrefusent d’être surveillés par leur employeur. En France, peu de caméras de vidéosurveillance sont\ninstallées sur le lieu de travail.",
+            "document2": "Certaines enquêtes montrent que la vidéosurveillance coûte cher et que ses résultats sont insuffisants.\nD’une part, la présence des caméras est facile à remarquer. Par conséquent, la vidéosurveillance est\ninutile pour éviter les vols, la consommation de drogue et la violence dans les villes. D’autre part,\nl’utilisation de la vidéosurveillance demande beaucoup de personnel. Une étude allemande montre que\nsept personnes par caméra sont nécessaires pour analyser les informations."
+          }
+        }
       }
     ]
   },
