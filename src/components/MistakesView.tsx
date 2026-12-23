@@ -127,18 +127,53 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
     }
   };
 
-  // Clear all mistakes
-  const handleClearAll = () => {
+  // Clear all mistakes (locally + sync to Supabase submissions.ai_feedback)
+  const handleClearAll = async () => {
     const confirmed = window.confirm(
       language === 'en'
         ? 'Are you sure you want to clear all saved mistakes from your notebook?'
         : 'Voulez-vous vraiment effacer toutes les fautes enregistrées de votre carnet ?'
     );
     if (!confirmed) return;
+
+    const submissionIds = Array.from(
+      new Set(mistakes.map((m) => m.submission_id).filter(Boolean) as string[])
+    );
+
     markAllMistakesMastered(mistakes);
     clearAllStoredMistakes();
     onMistakesChange([]);
     window.dispatchEvent(new CustomEvent('tcf-mistakes-updated', { detail: { count: 0 } }));
+
+    if (submissionIds.length > 0) {
+      try {
+        const client = getSupabase();
+        if (client) {
+          for (const subId of submissionIds) {
+            const { data: subRow } = await client
+              .from('submissions')
+              .select('ai_feedback')
+              .eq('id', subId)
+              .maybeSingle();
+
+            const aiEval = subRow?.ai_feedback as any;
+            if (aiEval?.tasks) {
+              (['task1', 'task2', 'task3'] as const).forEach((tKey) => {
+                if (aiEval.tasks[tKey]?.mistakes) {
+                  aiEval.tasks[tKey].mistakes = [];
+                }
+              });
+              await client
+                .from('submissions')
+                .update({ ai_feedback: aiEval })
+                .eq('id', subId);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Could not clear mistakes in Supabase:', err);
+      }
+    }
   };
 
   // Compute category counts
