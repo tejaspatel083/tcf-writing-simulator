@@ -18,21 +18,17 @@ import { sendSubmissionNotification } from './services/notificationService';
 import { pushLocalEvaluationsToSupabase } from './services/userProfilesService';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { NotFound, Illustration } from './components/ui/not-found';
-import { PricingSection } from './components/PricingSection';
 
 const MainRouter: React.FC = () => {
   const { user, userName, loading, isEmailVerified, signOut, isAdmin, isConfigured } = useAuth();
   const { language, t } = useLanguage();
 
-  const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | 'pricing' | '404'>(() => {
+  const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | '404'>(() => {
     try {
       if (typeof window !== 'undefined') {
         const params = new URLSearchParams(window.location.search);
         if (params.get('view') === '404' || window.location.pathname.includes('/404') || window.location.hash === '#404') {
           return '404';
-        }
-        if (params.get('view') === 'pricing' || window.location.hash === '#pricing') {
-          return 'pricing';
         }
       }
     } catch {}
@@ -527,31 +523,6 @@ const MainRouter: React.FC = () => {
           onHomeClick={handleGoHome}
           inspectedUser={inspectedUser}
         />
-      )}
-
-      {view === 'pricing' && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              onClick={handleGoHome}
-              className="px-4 py-2 rounded-xl bg-[#e8edf5] border border-white/80 shadow-[3px_3px_8px_#c2cee0,-3px_-3px_8px_#ffffff] text-slate-700 hover:text-indigo-700 text-xs font-bold cursor-pointer transition-all"
-            >
-              ← {t("Retour à l'accueil")}
-            </button>
-          </div>
-          <PricingSection
-            onRequireAuth={() => {
-              setLoginModalBanner({
-                title: language === 'en' ? 'Sign in to continue' : 'Connectez-vous pour continuer',
-                subtitle: language === 'en'
-                  ? 'Sign in or create a free account to activate your study pass.'
-                  : 'Connectez-vous ou créez un compte gratuit pour activer votre forfait.'
-              });
-              setShowLoginModal(true);
-            }}
-          />
-        </div>
       )}
 
       {/* Retake Combination Mistakes Check Modal */}
