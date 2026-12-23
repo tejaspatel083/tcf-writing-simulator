@@ -5,6 +5,8 @@ import { cleanDocumentText, fixMojibake, normalizeParagraphText } from '../utils
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { useLanguage } from '../context/LanguageContext';
+import { useEntitlements } from '../hooks/useEntitlements';
+import { getSupabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { AIEvaluation } from '../types/aiEvaluation';
 import { AIEvaluationView } from '../components/AIEvaluationView';
@@ -20,6 +22,7 @@ interface ResultsProps {
   onDashboardClick?: () => void;
   onFeedbackClick?: () => void;
   onNavigateToMistakes?: () => void;
+  onNavigateToPricing?: () => void;
   hideHeader?: boolean;
 }
 
@@ -29,9 +32,11 @@ export const Results: React.FC<ResultsProps> = ({
   onDashboardClick,
   onFeedbackClick,
   onNavigateToMistakes,
+  onNavigateToPricing,
   hideHeader = false
 }) => {
   const { language, t } = useLanguage();
+  const { isPro, canRunAiEvaluation, isFrozen, refreshEntitlements } = useEntitlements();
   const { user } = useAuth();
   const [copiedTask, setCopiedTask] = useState<string | null>(null);
 
@@ -45,12 +50,42 @@ export const Results: React.FC<ResultsProps> = ({
   }, []);
 
   const handleStartEvaluation = async () => {
+    if (!canRunAiEvaluation) {
+      if (onNavigateToPricing) {
+        onNavigateToPricing();
+        return;
+      }
+      setEvalError(
+        language === 'en'
+          ? 'You have used all 5 free AI evaluations. Upgrade to a Study Pass to evaluate more essays.'
+          : 'Vous avez utilisé vos 5 évaluations IA gratuites. Passez à un forfait pour continuer.'
+      );
+      return;
+    }
+
     setEvaluating(true);
     setEvalError(null);
 
     try {
       const evalData = await evaluateTcfSubmissionWithGemini(result);
       setEvaluation(evalData);
+
+      // Decrement free evaluation credit if not Pro
+      if (!isPro && user?.id) {
+        try {
+          const usedKey = `tcf_free_evals_used_${user.id}`;
+          const prevUsed = Number(localStorage.getItem(usedKey) || '0');
+          localStorage.setItem(usedKey, String(prevUsed + 1));
+        } catch {}
+        try {
+          const client = getSupabase();
+          if (client) {
+            await client.rpc('decrement_my_free_evaluation');
+          }
+        } catch {}
+        window.dispatchEvent(new Event('tcf-entitlements-updated'));
+        refreshEntitlements();
+      }
 
       // Persist in LocalStorage
       const updatedResult: ExamResult = {
@@ -59,8 +94,10 @@ export const Results: React.FC<ResultsProps> = ({
       };
       updateStoredSubmission(updatedResult);
 
-      // Save mistakes to local Mistakes Bank
-      saveEvaluationMistakes(evalData, updatedResult);
+      // Save mistakes to local Mistakes Bank ONLY for guest (logged-out) users
+      if (!user?.id) {
+        saveEvaluationMistakes(evalData, updatedResult);
+      }
 
       // Cache evaluation in local storage by ID
       if (result.id) {
@@ -272,19 +309,6 @@ Temps utilisé : ${formatTime(result.timeUsedSeconds)}${result.allocatedMinutes 
                 <p className="mt-0.5">{evalError}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const customKey = window.prompt(t('Entrez une clé API Google Gemini (ou laissez vide pour réinitialiser) :'));
-                    if (customKey !== null) {
-                      setGeminiApiKey(customKey);
-                      handleStartEvaluation();
-                    }
-                  }}
-                  className="px-2.5 py-1 bg-white border border-slate-300 rounded font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
-                >
-                  {t('Clé API')}
-                </button>
                 <button
                   type="button"
                   onClick={() => handleStartEvaluation()}
