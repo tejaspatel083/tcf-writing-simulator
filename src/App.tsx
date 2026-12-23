@@ -458,7 +458,6 @@ const MainRouter: React.FC = () => {
       mistakesCount={user ? mistakesCount : 0}
       isMistakesTabActive={view === 'dashboard' && dashboardTab === 'mistakes'}
       onNavigateFeedback={() => setView('feedback')}
-      onNavigatePricing={() => setView('pricing')}
       onStartNewExam={handleGoHome}
       onSignOut={handleSignOut}
       onLoginClick={() => {
@@ -599,7 +598,6 @@ const MainRouter: React.FC = () => {
           hideHeader
           result={examResult}
           onHomeClick={handleGoHome}
-          onNavigateToPricing={() => setView('pricing')}
           onDashboardClick={() => {
             if (isAdmin) {
               setDashboardTab('admin');
