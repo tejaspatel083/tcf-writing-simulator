@@ -10,6 +10,7 @@ import {
   markAllMistakesMastered
 } from '../utils/mistakesStorage';
 import { useLanguage } from '../context/LanguageContext';
+import { getSupabase } from '../lib/supabase';
 import {
   ChevronDown,
   ChevronRight,
@@ -27,13 +28,17 @@ interface MistakesViewProps {
   onMistakesChange: (updated: SavedMistake[]) => void;
   onStartExam?: () => void;
   onGoToExams?: () => void;
+  isFrozen?: boolean;
+  onUpgradeClick?: () => void;
 }
 
 export const MistakesView: React.FC<MistakesViewProps> = ({
   mistakes,
   onMistakesChange,
   onStartExam,
-  onGoToExams
+  onGoToExams,
+  isFrozen = false,
+  onUpgradeClick
 }) => {
   const { language, t } = useLanguage();
 
@@ -77,8 +82,8 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
     setExpandedCategories(allClosed);
   };
 
-  // Delete a single mistake
-  const handleDeleteMistake = (id: string, e?: React.MouseEvent) => {
+  // Delete a single mistake (locally + sync to Supabase submissions.ai_feedback)
+  const handleDeleteMistake = async (id: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     const target = mistakes.find((m) => m.id === id);
     if (target) {
@@ -87,6 +92,38 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
     deleteStoredMistake(id);
     const updated = mistakes.filter((m) => m.id !== id);
     onMistakesChange(updated);
+
+    // Sync deletion to Supabase so it persists across logins/devices
+    if (target?.submission_id) {
+      try {
+        const client = getSupabase();
+        if (client) {
+          const { data: subRow } = await client
+            .from('submissions')
+            .select('ai_feedback')
+            .eq('id', target.submission_id)
+            .maybeSingle();
+
+          const aiEval = subRow?.ai_feedback as any;
+          const tKey = target.task_key;
+          if (tKey && aiEval?.tasks?.[tKey]?.mistakes) {
+            const origLower = (target.original_text || '').trim().toLowerCase();
+            const corrLower = (target.corrected_text || '').trim().toLowerCase();
+            aiEval.tasks[tKey].mistakes = aiEval.tasks[tKey].mistakes.filter(
+              (m: any) =>
+                (m.original_text || '').trim().toLowerCase() !== origLower ||
+                (m.corrected_text || '').trim().toLowerCase() !== corrLower
+            );
+            await client
+              .from('submissions')
+              .update({ ai_feedback: aiEval })
+              .eq('id', target.submission_id);
+          }
+        }
+      } catch (err) {
+        console.warn('Could not sync mistake deletion to Supabase:', err);
+      }
+    }
   };
 
   // Clear all mistakes
@@ -162,6 +199,25 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
 
   return (
     <div className="space-y-6">
+      {isFrozen && (
+        <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+          <span>
+            {language === 'en'
+              ? 'Free trial evaluations used (5/5). Upgrade to a pass to evaluate new submissions and sync live updates.'
+              : 'Évaluations gratuites utilisées (5/5). Passez à un forfait pour évaluer de nouveaux devoirs et synchroniser vos progrès.'}
+          </span>
+          {onUpgradeClick && (
+            <button
+              type="button"
+              onClick={onUpgradeClick}
+              className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs shadow-xs cursor-pointer shrink-0 self-start sm:self-auto"
+            >
+              {language === 'en' ? 'View Passes' : 'Voir les forfaits'}
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Top Banner / Explanation Card */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -390,9 +446,20 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
                           {/* Quick delete button */}
                           <button
                             type="button"
-                            onClick={(e) => handleDeleteMistake(m.id, e)}
-                            className="self-end sm:self-auto opacity-70 group-hover:opacity-100 px-2 py-1 rounded text-[11px] font-medium text-slate-500 hover:text-red-600 hover:bg-red-50 transition-all cursor-pointer flex items-center gap-1 border border-transparent hover:border-red-200"
-                            title={language === 'en' ? 'Mark as mastered / remove' : 'Marquer comme maîtrisé / supprimer'}
+                            disabled={isFrozen}
+                            onClick={(e) => {
+                              if (!isFrozen) handleDeleteMistake(m.id, e);
+                            }}
+                            className={`self-end sm:self-auto px-2 py-1 rounded text-[11px] font-medium transition-all flex items-center gap-1 border border-transparent ${
+                              isFrozen
+                                ? 'opacity-40 cursor-not-allowed text-slate-400'
+                                : 'opacity-70 group-hover:opacity-100 text-slate-500 hover:text-red-600 hover:bg-red-50 cursor-pointer hover:border-red-200'
+                            }`}
+                            title={
+                              isFrozen
+                                ? (language === 'en' ? 'Read-only: Upgrade to a pass to mark as mastered' : 'Lecture seule : Passez à un forfait pour marquer comme maîtrisé')
+                                : (language === 'en' ? 'Mark as mastered / remove' : 'Marquer comme maîtrisé / supprimer')
+                            }
                           >
                             <Trash2 className="w-3 h-3" />
                             <span>{language === 'en' ? 'Mastered' : 'Maîtrisé'}</span>

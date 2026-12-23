@@ -388,3 +388,68 @@ export function clearAllStoredMistakes(): void {
     console.error('Error clearing mistakes:', e);
   }
 }
+
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Sync local mistakes to Supabase public.mistakes table on login
+ */
+export async function syncLocalMistakesToSupabase(
+  userId: string,
+  supabaseClient: any,
+  userEmail?: string
+): Promise<void> {
+  if (!userId || !supabaseClient) return;
+  try {
+    const localMistakes = getStoredMistakes();
+    if (localMistakes.length === 0) return;
+
+    const { data: existingRows } = await supabaseClient
+      .from('mistakes')
+      .select('submission_id, task_number, original_text, corrected_text')
+      .eq('user_id', userId);
+
+    const existingSet = new Set(
+      (existingRows || []).map((r: any) =>
+        [
+          r.submission_id || '',
+          String(r.task_number || 1),
+          (r.original_text || '').trim().toLowerCase(),
+          (r.corrected_text || '').trim().toLowerCase()
+        ].join('||')
+      )
+    );
+
+    const toInsert = localMistakes
+      .filter((m) => m.submission_id && UUID_REGEX.test(m.submission_id))
+      .map((m) => {
+        const taskNum = m.task_key === 'task2' ? 2 : m.task_key === 'task3' ? 3 : 1;
+        return {
+          user_id: userId,
+          user_email: userEmail || null,
+          submission_id: m.submission_id,
+          task_number: taskNum,
+          category: m.category || 'Grammaire',
+          original_text: m.original_text || '',
+          corrected_text: m.corrected_text || '',
+          explanation: m.explanation || '',
+          mastered: false
+        };
+      })
+      .filter((row) => {
+        const key = [
+          row.submission_id,
+          String(row.task_number),
+          row.original_text.trim().toLowerCase(),
+          row.corrected_text.trim().toLowerCase()
+        ].join('||');
+        return !existingSet.has(key);
+      });
+
+    if (toInsert.length > 0) {
+      await supabaseClient.from('mistakes').insert(toInsert);
+    }
+  } catch (err) {
+    console.warn('Could not sync local mistakes to Supabase:', err);
+  }
+}
