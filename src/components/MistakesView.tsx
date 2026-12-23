@@ -7,9 +7,11 @@ import {
   deleteStoredMistake,
   clearAllStoredMistakes,
   markMistakeMastered,
-  markAllMistakesMastered
+  markAllMistakesMastered,
+  syncLocalMistakesToSupabase
 } from '../utils/mistakesStorage';
 import { useLanguage } from '../context/LanguageContext';
+import { useAuth } from '../context/AuthContext';
 import { getSupabase } from '../lib/supabase';
 import {
   ChevronDown,
@@ -41,6 +43,26 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
   onUpgradeClick
 }) => {
   const { language, t } = useLanguage();
+  const { user } = useAuth();
+  const [syncingCloud, setSyncingCloud] = useState<boolean>(false);
+  const [syncDone, setSyncDone] = useState<boolean>(false);
+
+  const handleSyncToCloud = async () => {
+    if (!user?.id) return;
+    setSyncingCloud(true);
+    setSyncDone(false);
+    try {
+      const client = getSupabase();
+      if (client) {
+        await syncLocalMistakesToSupabase(user.id, client, user.email);
+        clearAllStoredMistakes();
+        setSyncDone(true);
+        setTimeout(() => setSyncDone(false), 3000);
+      }
+    } finally {
+      setSyncingCloud(false);
+    }
+  };
 
   // Filter dropdown state
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -131,6 +153,14 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
               .update({ ai_feedback: aiEval })
               .eq('id', target.submission_id);
           }
+          if (user?.id) {
+            await client
+              .from('mistakes')
+              .delete()
+              .eq('user_id', user.id)
+              .eq('original_text', target.original_text || '')
+              .eq('corrected_text', target.corrected_text || '');
+          }
         }
       } catch (err) {
         console.warn('Could not sync mistake deletion to Supabase:', err);
@@ -179,6 +209,12 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
                 .update({ ai_feedback: aiEval })
                 .eq('id', subId);
             }
+          }
+          if (user?.id) {
+            await client
+              .from('mistakes')
+              .delete()
+              .eq('user_id', user.id);
           }
         }
       } catch (err) {
@@ -287,8 +323,26 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
           </p>
         </div>
 
-        {mistakes.length > 0 && (
-          <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
+        <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
+          {user && (
+            <button
+              type="button"
+              onClick={handleSyncToCloud}
+              disabled={syncingCloud}
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              title={language === 'en' ? 'Sync local mistakes to Supabase cloud' : 'Synchroniser les fautes vers le cloud'}
+            >
+              <span>{syncDone ? '✓' : '☁️'}</span>
+              <span>
+                {syncingCloud
+                  ? (language === 'en' ? 'Syncing...' : 'Synchro...')
+                  : syncDone
+                  ? (language === 'en' ? 'Synced!' : 'Synchronisé !')
+                  : (language === 'en' ? 'Sync to Cloud' : 'Sync Cloud')}
+              </span>
+            </button>
+          )}
+          {mistakes.length > 0 && (
             <button
               type="button"
               onClick={handleClearAll}
@@ -298,8 +352,8 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
               <Trash2 className="w-3.5 h-3.5" />
               <span>{language === 'en' ? 'Clear all' : 'Vider le carnet'}</span>
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Control Bar: Category Dropdown Selector + Search + Accordion Toggles */}
