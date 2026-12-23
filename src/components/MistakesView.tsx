@@ -92,6 +92,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
     deleteStoredMistake(id);
     const updated = mistakes.filter((m) => m.id !== id);
     onMistakesChange(updated);
+    window.dispatchEvent(new CustomEvent('tcf-mistakes-updated', { detail: { count: updated.length } }));
 
     // Sync deletion to Supabase so it persists across logins/devices
     if (target?.submission_id) {
@@ -137,6 +138,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
     markAllMistakesMastered(mistakes);
     clearAllStoredMistakes();
     onMistakesChange([]);
+    window.dispatchEvent(new CustomEvent('tcf-mistakes-updated', { detail: { count: 0 } }));
   };
 
   // Compute category counts
@@ -446,20 +448,9 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
                           {/* Quick delete button */}
                           <button
                             type="button"
-                            disabled={isFrozen}
-                            onClick={(e) => {
-                              if (!isFrozen) handleDeleteMistake(m.id, e);
-                            }}
-                            className={`self-end sm:self-auto px-2 py-1 rounded text-[11px] font-medium transition-all flex items-center gap-1 border border-transparent ${
-                              isFrozen
-                                ? 'opacity-40 cursor-not-allowed text-slate-400'
-                                : 'opacity-70 group-hover:opacity-100 text-slate-500 hover:text-red-600 hover:bg-red-50 cursor-pointer hover:border-red-200'
-                            }`}
-                            title={
-                              isFrozen
-                                ? (language === 'en' ? 'Read-only: Upgrade to a pass to mark as mastered' : 'Lecture seule : Passez à un forfait pour marquer comme maîtrisé')
-                                : (language === 'en' ? 'Mark as mastered / remove' : 'Marquer comme maîtrisé / supprimer')
-                            }
+                            onClick={(e) => handleDeleteMistake(m.id, e)}
+                            className="self-end sm:self-auto px-2 py-1 rounded text-[11px] font-medium transition-all flex items-center gap-1 border border-transparent opacity-70 group-hover:opacity-100 text-slate-500 hover:text-red-600 hover:bg-red-50 cursor-pointer hover:border-red-200"
+                            title={language === 'en' ? 'Mark as mastered / remove' : 'Marquer comme maîtrisé / supprimer'}
                           >
                             <Trash2 className="w-3 h-3" />
                             <span>{language === 'en' ? 'Mastered' : 'Maîtrisé'}</span>

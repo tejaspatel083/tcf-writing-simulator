@@ -9,26 +9,30 @@ import { MySubmissions } from './pages/MySubmissions';
 import { AppLayout } from './components/AppLayout';
 import { ExamCombination, ExamResult, TaskKey } from './types/exam';
 import { saveSubmission, getStoredSubmissions, syncStoredSubmissions, mergeSubmissions } from './utils/storage';
-import { getStoredMistakes } from './utils/mistakesStorage';
+import { getStoredMistakes, syncLocalMistakesToSupabase } from './utils/mistakesStorage';
 import { MistakesRevisionModal } from './components/MistakesRevisionModal';
-import { saveSubmissionToSupabase, fetchSubmissionsFromSupabase, syncLocalSubmissionsToCloud } from './lib/supabase';
+import { getSupabase, saveSubmissionToSupabase, fetchSubmissionsFromSupabase, syncLocalSubmissionsToCloud } from './lib/supabase';
 import { getLocalISOString } from './utils/dateUtils';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { sendSubmissionNotification } from './services/notificationService';
 import { pushLocalEvaluationsToSupabase } from './services/userProfilesService';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { NotFound, Illustration } from './components/ui/not-found';
+import { PricingSection } from './components/PricingSection';
 
 const MainRouter: React.FC = () => {
   const { user, userName, loading, isEmailVerified, signOut, isAdmin, isConfigured } = useAuth();
   const { language, t } = useLanguage();
 
-  const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | '404'>(() => {
+  const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | 'pricing' | '404'>(() => {
     try {
       if (typeof window !== 'undefined') {
         const params = new URLSearchParams(window.location.search);
         if (params.get('view') === '404' || window.location.pathname.includes('/404') || window.location.hash === '#404') {
           return '404';
+        }
+        if (params.get('view') === 'pricing' || window.location.hash === '#pricing') {
+          return 'pricing';
         }
       }
     } catch {}
@@ -51,6 +55,19 @@ const MainRouter: React.FC = () => {
   const [practiceDuration, setPracticeDuration] = useState<number>(60);
   const [submissionsCount, setSubmissionsCount] = useState<number>(0);
   const [mistakesCount, setMistakesCount] = useState<number>(0);
+
+  useEffect(() => {
+    const handleMistakesUpdated = (e: Event) => {
+      const custom = e as CustomEvent<{ count?: number }>;
+      if (typeof custom.detail?.count === 'number') {
+        setMistakesCount(custom.detail.count);
+      } else {
+        setMistakesCount(getStoredMistakes().length);
+      }
+    };
+    window.addEventListener('tcf-mistakes-updated', handleMistakesUpdated);
+    return () => window.removeEventListener('tcf-mistakes-updated', handleMistakesUpdated);
+  }, []);
   const [retakePendingCombo, setRetakePendingCombo] = useState<{ combo: ExamCombination; year: string; month: string } | null>(null);
   const [showRetakeMistakesModal, setShowRetakeMistakesModal] = useState<boolean>(false);
 
@@ -138,6 +155,9 @@ const MainRouter: React.FC = () => {
       hasSyncedLocalRef.current = true;
       syncLocalSubmissionsToCloud(user.id, user.email).catch((err) => {
         console.warn('Background sync of submissions to Supabase:', err);
+      });
+      syncLocalMistakesToSupabase(user.id, getSupabase(), user.email).catch((err) => {
+        console.warn('Background sync of mistakes to Supabase:', err);
       });
       pushLocalEvaluationsToSupabase().catch((err) => {
         console.warn('Background sync of evaluations to Supabase:', err);
@@ -438,6 +458,7 @@ const MainRouter: React.FC = () => {
       mistakesCount={user ? mistakesCount : 0}
       isMistakesTabActive={view === 'dashboard' && dashboardTab === 'mistakes'}
       onNavigateFeedback={() => setView('feedback')}
+      onNavigatePricing={() => setView('pricing')}
       onStartNewExam={handleGoHome}
       onSignOut={handleSignOut}
       onLoginClick={() => {
@@ -509,6 +530,31 @@ const MainRouter: React.FC = () => {
         />
       )}
 
+      {view === 'pricing' && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={handleGoHome}
+              className="px-4 py-2 rounded-xl bg-[#e8edf5] border border-white/80 shadow-[3px_3px_8px_#c2cee0,-3px_-3px_8px_#ffffff] text-slate-700 hover:text-indigo-700 text-xs font-bold cursor-pointer transition-all"
+            >
+              ← {t("Retour à l'accueil")}
+            </button>
+          </div>
+          <PricingSection
+            onRequireAuth={() => {
+              setLoginModalBanner({
+                title: language === 'en' ? 'Sign in to continue' : 'Connectez-vous pour continuer',
+                subtitle: language === 'en'
+                  ? 'Sign in or create a free account to activate your study pass.'
+                  : 'Connectez-vous ou créez un compte gratuit pour activer votre forfait.'
+              });
+              setShowLoginModal(true);
+            }}
+          />
+        </div>
+      )}
+
       {/* Retake Combination Mistakes Check Modal */}
       {showRetakeMistakesModal && retakePendingCombo && (
         <MistakesRevisionModal
@@ -553,6 +599,7 @@ const MainRouter: React.FC = () => {
           hideHeader
           result={examResult}
           onHomeClick={handleGoHome}
+          onNavigateToPricing={() => setView('pricing')}
           onDashboardClick={() => {
             if (isAdmin) {
               setDashboardTab('admin');
