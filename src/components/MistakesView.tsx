@@ -46,6 +46,8 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
   const { user } = useAuth();
   const [syncingCloud, setSyncingCloud] = useState<boolean>(false);
   const [syncDone, setSyncDone] = useState<boolean>(false);
+  // Track mistakes deleted in this session so async parent reloads never bring them back
+  const [sessionDeletedKeys, setSessionDeletedKeys] = useState<Set<string>>(() => new Set());
 
   const handleSyncToCloud = async () => {
     if (!user?.id) return;
@@ -116,6 +118,12 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
     }
     const origLower = (target.original_text || '').trim().toLowerCase();
     const corrLower = (target.corrected_text || '').trim().toLowerCase();
+    const fp = `${target.task_key || ''}||${origLower}||${corrLower}`;
+    setSessionDeletedKeys((prev) => new Set(prev).add(fp));
+    if (target.id) {
+      setSessionDeletedKeys((prev) => new Set(prev).add(target.id));
+    }
+
     const updated = mistakes.filter((m) => {
       if (target.id && m.id) return m.id !== target.id;
       return !(
