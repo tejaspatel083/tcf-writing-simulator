@@ -370,8 +370,19 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
     }
 
     return base.filter((s) => {
-      const matchYear = selectedYear === 'all' || s.year === selectedYear;
-      const matchMonth = selectedMonth === 'all' || s.month?.toLowerCase() === selectedMonth.toLowerCase();
+      // Extract actual session year/month from s.date (e.g. "23/12/2026" -> month 12, year 2026)
+      const dateMatch = (s.date || '').match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      const sessionMonthIdx = dateMatch ? parseInt(dateMatch[2], 10) - 1 : -1;
+      const sessionMonthName =
+        sessionMonthIdx >= 0 && sessionMonthIdx < 12
+          ? ALL_FRENCH_MONTHS[sessionMonthIdx]
+          : s.month;
+      const sessionYear = dateMatch ? dateMatch[3] : s.year;
+
+      const matchYear = selectedYear === 'all' || sessionYear === selectedYear || s.year === selectedYear;
+      const matchMonth =
+        selectedMonth === 'all' ||
+        sessionMonthName?.toLowerCase() === selectedMonth.toLowerCase();
       return matchYear && matchMonth;
     });
   }, [hasEvaluatedData, evaluatedSubmissions, showDemoPreview, demoEvaluatedSubmissions, selectedYear, selectedMonth]);
