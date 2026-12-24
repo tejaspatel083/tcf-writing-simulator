@@ -279,8 +279,9 @@ CRITICAL EVALUATION RULES:
 3. STRICT SCORING REFLECTION:
    - Frequent basic grammar/spelling/accent errors MUST pull the score down to A1-B1 (0-9/20). Do not grant unearned B2 or C1!
    - 0 words / blank: task score MUST BE 0/20, level "A1", clb "< CLB 4", mistakes [].
-4. B2-C1 MODEL ANSWERS (NATURAL, ACHIEVABLE MEDIUM-HIGH LEVEL — STRICT MINIMUM & MAXIMUM WORD COUNTS):
-   - Write the model answer at a clear, natural B2-C1 level (well-structured, accurate grammar, good connectors, easy for students to understand and learn from — avoid overly obscure C2 vocabulary).
+4. B2-C1 MODEL ANSWERS (ACCESSIBLE, MEDIUM-RANGE VOCABULARY — STRICT MINIMUM & MAXIMUM WORD COUNTS):
+   - Write the model answer at a clear, natural B2-C1 level using everyday, accessible vocabulary and medium-length sentences that intermediate-advanced learners can easily understand and reuse.
+   - STRICTLY AVOID rare, literary, or overly academic words (e.g. avoid "nonobstant", "corroborer", "pérenniser", "subodorer"). Use natural connectors ("cependant", "en effet", "par ailleurs", "ainsi", "de plus").
    - Task 1: STRICTLY between 75 and 105 words (official range 60-120 words, friendly email). NEVER under 60 or over 120!
    - Task 2: STRICTLY between 128 and 145 words (official range 120-150 words, 3 paragraphs). NEVER under 120 or over 150!
    - Task 3: STRICTLY between 135 and 165 words (official range 120-180 words, title, synthesis, argument). NEVER under 120 or over 180!
@@ -370,7 +371,7 @@ OUTPUT RFC 8259 JSON SCHEMA:
   promptContent += `   - Keep "original_text" and "corrected_text" to the erroneous snippet (1 to 5 words max). Never quote entire sentences.\n`;
   promptContent += `   - If there are multiple errors in a sentence, break each one down into a separate, individual mistake item.\n`;
   promptContent += `   - All mistake "explanation" values MUST be written 100% IN ENGLISH ONLY (explain French grammar/spelling rule clearly in English).\n`;
-  promptContent += `4. B2-C1 MODEL ANSWER WORD COUNT COMPLIANCE IS STRICTLY MANDATORY (keep vocabulary clear & natural B2-C1 level):\n`;
+  promptContent += `4. B2-C1 MODEL ANSWER WORD COUNT COMPLIANCE IS STRICTLY MANDATORY (use everyday, easy-to-understand B2-C1 vocabulary and clear medium-length sentences — no rare/literary words):\n`;
   promptContent += `   - Task 1 c1_c2_model_answer: MUST be 75 to 105 words (strictly within 60-120 words).\n`;
   promptContent += `   - Task 2 c1_c2_model_answer: MUST be 128 to 145 words (strictly within 120-150 words). NEVER under 120 words and NEVER over 150 words!\n`;
   promptContent += `   - Task 3 c1_c2_model_answer: MUST be 135 to 165 words (strictly within 120-180 words). NEVER under 120 words and NEVER over 180 words!\n`;
