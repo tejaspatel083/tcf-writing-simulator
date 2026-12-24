@@ -370,14 +370,14 @@ export const Home: React.FC<HomeProps> = ({
             </div>
 
             {/* Mode Switcher Tabs */}
-            <div className="flex flex-col sm:inline-flex sm:flex-row p-1 bg-slate-100 rounded-lg border border-slate-200 shrink-0 gap-1 sm:gap-0 w-full sm:w-auto">
+            <div className="flex flex-col sm:inline-flex sm:flex-row p-1.5 bg-blue-50/80 rounded-xl border border-blue-200/80 ring-2 ring-blue-500/20 shadow-sm shrink-0 gap-1 sm:gap-1 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setTrainingMode('full_exam')}
-                className={`flex-1 sm:flex-initial px-3.5 py-2 sm:py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   trainingMode === 'full_exam'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
+                    : 'text-slate-700 hover:text-blue-700 hover:bg-white/70'
                 }`}
               >
                 <span>🏆</span>
@@ -387,10 +387,10 @@ export const Home: React.FC<HomeProps> = ({
               <button
                 type="button"
                 onClick={() => setTrainingMode('single_task')}
-                className={`flex-1 sm:flex-initial px-3.5 py-2 sm:py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   trainingMode === 'single_task'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
+                    : 'text-slate-700 hover:text-blue-700 hover:bg-white/70'
                 }`}
               >
                 <span>⏱️</span>
