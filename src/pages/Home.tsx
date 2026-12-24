@@ -125,7 +125,7 @@ export const Home: React.FC<HomeProps> = ({
   );
 
   const [selectedComboIndex, setSelectedComboIndex] = useState<number>(0);
-  const [trainingMode, setTrainingMode] = useState<TrainingMode>('full_exam');
+  const [trainingMode, setTrainingMode] = useState<TrainingMode>('single_task');
   const [selectedTasks, setSelectedTasks] = useState<TaskKey[]>(['task1']);
   const [customMinutes, setCustomMinutes] = useState<number>(15);
   const [isConfirmOpen, setIsConfirmOpen] = useState<boolean>(false);
@@ -357,6 +357,35 @@ export const Home: React.FC<HomeProps> = ({
 
         {/* Practice Selection Box */}
         <div className="bg-white border border-slate-300 rounded-lg shadow-xs p-4 sm:p-6 mb-6 sm:mb-8">
+          {/* Mode Switcher Tabs (Full-width 2-part switch above Training Mode) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 p-1 bg-blue-50/80 rounded-xl border border-blue-200/80 ring-2 ring-blue-500/15 shadow-xs gap-1.5 w-full mb-4">
+            <button
+              type="button"
+              onClick={() => setTrainingMode('single_task')}
+              className={`w-full px-4 py-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                trainingMode === 'single_task'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
+                  : 'text-slate-700 hover:text-blue-700 hover:bg-white/80'
+              }`}
+            >
+              <span className="text-sm">⏱️</span>
+              <span>{t('Pratique par Tâche')}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTrainingMode('full_exam')}
+              className={`w-full px-4 py-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                trainingMode === 'full_exam'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
+                  : 'text-slate-700 hover:text-blue-700 hover:bg-white/80'
+              }`}
+            >
+              <span className="text-sm">🏆</span>
+              <span>{t('Examen Complet (60 min)')}</span>
+            </button>
+          </div>
+
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-3 mb-6 gap-3">
             <div>
               <h2 className="text-base sm:text-lg font-bold text-slate-800">
@@ -367,35 +396,6 @@ export const Home: React.FC<HomeProps> = ({
                   ? t("Examen complet de 60 minutes avec les 3 tâches consécutives (conditions réelles).")
                   : t("Entraînement ciblé sur une seule tâche avec un minuteur personnalisé défini par vous-même.")}
               </p>
-            </div>
-
-            {/* Mode Switcher Tabs (Full-width 2-part switch) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 p-1.5 bg-blue-50/80 rounded-xl border border-blue-200/80 ring-2 ring-blue-500/20 shadow-sm gap-2 w-full">
-              <button
-                type="button"
-                onClick={() => setTrainingMode('full_exam')}
-                className={`w-full px-5 py-3 rounded-lg text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                  trainingMode === 'full_exam'
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
-                    : 'text-slate-700 hover:text-blue-700 hover:bg-white/80'
-                }`}
-              >
-                <span className="text-base">🏆</span>
-                <span>{t('Examen Complet (60 min)')}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setTrainingMode('single_task')}
-                className={`w-full px-5 py-3 rounded-lg text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                  trainingMode === 'single_task'
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
-                    : 'text-slate-700 hover:text-blue-700 hover:bg-white/80'
-                }`}
-              >
-                <span className="text-base">⏱️</span>
-                <span>{t('Pratique par Tâche')}</span>
-              </button>
             </div>
           </div>
 
