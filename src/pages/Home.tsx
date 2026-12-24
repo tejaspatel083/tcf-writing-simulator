@@ -369,31 +369,31 @@ export const Home: React.FC<HomeProps> = ({
               </p>
             </div>
 
-            {/* Mode Switcher Tabs */}
-            <div className="flex flex-col sm:inline-flex sm:flex-row p-1.5 bg-blue-50/80 rounded-xl border border-blue-200/80 ring-2 ring-blue-500/20 shadow-sm shrink-0 gap-1 sm:gap-1 w-full sm:w-auto">
+            {/* Mode Switcher Tabs (Full-width 2-part switch) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 p-1.5 bg-blue-50/80 rounded-xl border border-blue-200/80 ring-2 ring-blue-500/20 shadow-sm gap-2 w-full">
               <button
                 type="button"
                 onClick={() => setTrainingMode('full_exam')}
-                className={`flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                className={`w-full px-5 py-3 rounded-lg text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                   trainingMode === 'full_exam'
                     ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
-                    : 'text-slate-700 hover:text-blue-700 hover:bg-white/70'
+                    : 'text-slate-700 hover:text-blue-700 hover:bg-white/80'
                 }`}
               >
-                <span>🏆</span>
+                <span className="text-base">🏆</span>
                 <span>{t('Examen Complet (60 min)')}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setTrainingMode('single_task')}
-                className={`flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                className={`w-full px-5 py-3 rounded-lg text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                   trainingMode === 'single_task'
                     ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
-                    : 'text-slate-700 hover:text-blue-700 hover:bg-white/70'
+                    : 'text-slate-700 hover:text-blue-700 hover:bg-white/80'
                 }`}
               >
-                <span>⏱️</span>
+                <span className="text-base">⏱️</span>
                 <span>{t('Pratique par Tâche')}</span>
               </button>
             </div>
