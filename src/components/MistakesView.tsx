@@ -337,7 +337,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
               type="button"
               onClick={handleSyncToCloud}
               disabled={syncingCloud}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
               title={language === 'en' ? 'Sync local mistakes to Supabase cloud' : 'Synchroniser les fautes vers le cloud'}
             >
               <span>{syncDone ? '✓' : '☁️'}</span>
