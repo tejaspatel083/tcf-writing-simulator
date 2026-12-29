@@ -141,7 +141,11 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    const answers = submission.answers || {};
+    const answers = submission.answers || {
+      task1: submission.task1_answer || "",
+      task2: submission.task2_answer || "",
+      task3: submission.task3_answer || "",
+    };
     const mode = submission.mode || "full_exam";
     const taskNum = submission.task_number;
 
@@ -171,10 +175,16 @@ Deno.serve(async (req: Request) => {
     }
 
     // 4. Structured AI Evaluation (TCF Canada Expression Écrite & NCLC)
+    const allTaskKeys: Array<"task1" | "task2" | "task3"> = ["task1", "task2", "task3"];
+    const nonEmptyKeys = allTaskKeys.filter(
+      (k) => countWords(String(answers[k] ?? "")) > 0
+    );
     const evalKeys: Array<"task1" | "task2" | "task3"> =
       mode === "single_task" && [1, 2, 3].includes(Number(taskNum))
         ? [`task${taskNum}` as "task1" | "task2" | "task3"]
-        : ["task1", "task2", "task3"];
+        : nonEmptyKeys.length > 0
+          ? nonEmptyKeys
+          : ["task1", "task2", "task3"];
 
     const wordLimits: Record<"task1" | "task2" | "task3", string> = {
       task1: "60–120 words",
@@ -204,8 +214,10 @@ ${ans || "(Aucune réponse / 0 mot)"}
 Evaluate ONLY the following task(s): ${evalKeys.join(", ")}.
 
 CRITICAL RULES:
-1. STRICT PROOFREADING: Inspect every single word written by the candidate. Even if the candidate only wrote 1 or 2 words (e.g. "salute" -> "salut", "bonjoure" -> "bonjour"), you MUST catch EVERY spelling, accent, conjugation, agreement, syntax, or vocabulary mistake and list it in that task's "mistakes" array. Never return an empty "mistakes" array if there is any error in the text. Write each "explanation" in clear English.
-2. B2-C1 MODEL ANSWERS: For EVERY task in [${evalKeys.join(", ")}] — even if the candidate wrote 0 words — generate a complete, realistic, well-structured B2-C1 model answer in "c1_c2_model_answer" that directly answers that task's prompt, uses natural medium-range B2-C1 vocabulary and sentence structures (accessible and clear, not overly obscure), and STRICTLY obeys the official word-count range:
+1. STRICT PROOFREADING (EVEN FOR 1 WORD): Inspect every single word written by the candidate, even if they only wrote 1 word (e.g. "salute" -> "salut", "bonjoure" -> "bonjour"). You MUST catch EVERY spelling, accent, conjugation, agreement, syntax, or vocabulary mistake and list it in that task's "mistakes" array. Never return an empty "mistakes" array if there is any error in the text. Write each "explanation" in clear English.
+2. TASK ACHIEVEMENT & OFF-TOPIC CHECK: Check whether the candidate's response directly addresses the task prompt and is NOT off-topic (hors-sujet). Penalize the score if the answer is off-topic, incomplete, or far below/above the word-count requirement, and explain this clearly in "feedback", "feedback_en", "overall_feedback", and "overall_feedback_en".
+3. SCORING: Score each task and the overall submission (0 to 20, plus estimated_cefr_level and clb_level) based on Task Achievement (relevance/on-topic + word count), Coherence & Cohesion, Lexical Range, and Grammar Accuracy.
+4. B2-C1 MODEL ANSWERS: For EVERY task in [${evalKeys.join(", ")}] — even if the candidate wrote 0 words — generate a complete, realistic, well-structured B2-C1 model answer in "c1_c2_model_answer" that directly answers that task's prompt, uses natural medium-range B2-C1 vocabulary and sentence structures (accessible and clear, not overly obscure), and STRICTLY obeys the official word-count range:
    - task1: 60 to 120 words
    - task2: 120 to 150 words
    - task3: 120 to 180 words
@@ -226,8 +238,8 @@ CRITICAL RULES:
       "mistakes": [
         {
           "category": "Orthographe" | "Conjugaison" | "Accord & Genre" | "Prépositions & Syntaxe" | "Vocabulaire",
-          "original": "exact wrong word/phrase",
-          "correction": "corrected French word/phrase",
+          "original_text": "exact wrong word/phrase",
+          "corrected_text": "corrected French word/phrase",
           "explanation": "Clear explanation in English."
         }
       ]
@@ -277,6 +289,20 @@ ${tasksPromptBlock}`;
       geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
     const aiFeedback = JSON.parse(rawText);
 
+    // Map EE score (0-20) to official CLB/NCLC level (min CLB 4, <4 is <CLB 4)
+    const mapScoreToClb = (score: number): string => {
+      const s = Math.round(Number(score) || 0);
+      if (s >= 16) return "CLB 10";
+      if (s >= 14) return "CLB 9";
+      if (s >= 12) return "CLB 8";
+      if (s >= 10) return "CLB 7";
+      if (s >= 7) return "CLB 6";
+      if (s === 6) return "CLB 5";
+      if (s >= 4) return "CLB 4";
+      return "<CLB 4";
+    };
+    aiFeedback.clb_level = mapScoreToClb(aiFeedback.overall_score);
+
     // Enforce strict word-count ranges on each task's B2-C1 model answer
     const wordRanges: Record<"task1" | "task2" | "task3", [number, number]> = {
       task1: [60, 120],
@@ -287,7 +313,15 @@ ${tasksPromptBlock}`;
     if (aiFeedback?.tasks && typeof aiFeedback.tasks === "object") {
       for (const k of evalKeys) {
         const taskObj = aiFeedback.tasks[k];
-        if (!taskObj || typeof taskObj.c1_c2_model_answer !== "string") continue;
+        if (!taskObj) continue;
+        if (Array.isArray(taskObj.mistakes)) {
+          taskObj.mistakes = taskObj.mistakes.map((m: any) => ({
+            ...m,
+            original_text: String(m.original_text || m.original || ""),
+            corrected_text: String(m.corrected_text || m.correction || ""),
+          }));
+        }
+        if (typeof taskObj.c1_c2_model_answer !== "string") continue;
         const [minW, maxW] = wordRanges[k];
         const curWords = countWords(taskObj.c1_c2_model_answer);
         if (curWords < minW || curWords > maxW) {
