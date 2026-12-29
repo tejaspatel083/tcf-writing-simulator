@@ -277,6 +277,60 @@ ${tasksPromptBlock}`;
       geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
     const aiFeedback = JSON.parse(rawText);
 
+    // Enforce strict word-count ranges on each task's B2-C1 model answer
+    const wordRanges: Record<"task1" | "task2" | "task3", [number, number]> = {
+      task1: [60, 120],
+      task2: [120, 150],
+      task3: [120, 180],
+    };
+
+    if (aiFeedback?.tasks && typeof aiFeedback.tasks === "object") {
+      for (const k of evalKeys) {
+        const taskObj = aiFeedback.tasks[k];
+        if (!taskObj || typeof taskObj.c1_c2_model_answer !== "string") continue;
+        const [minW, maxW] = wordRanges[k];
+        const curWords = countWords(taskObj.c1_c2_model_answer);
+        if (curWords < minW || curWords > maxW) {
+          const targetMid = Math.round((minW + maxW) / 2);
+          const fixPrompt = `Rewrite the following French B2-C1 TCF Canada model answer so that its total word count is STRICTLY between ${minW} and ${maxW} words (aim for ~${targetMid} words).
+Keep the same topic, natural medium-range B2-C1 vocabulary, and clear structure. Return ONLY the rewritten French text, nothing else.
+
+Text to adjust (currently ${curWords} words):
+"""
+${taskObj.c1_c2_model_answer}
+"""`;
+          for (const model of modelsToTry) {
+            const fixRes = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${geminiApiKey}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{ role: "user", parts: [{ text: fixPrompt }] }],
+                  generationConfig: { temperature: 0.2 },
+                }),
+              }
+            );
+            if (fixRes.ok) {
+              const fixJson = await fixRes.json();
+              const fixedText = (
+                fixJson?.candidates?.[0]?.content?.parts?.[0]?.text ?? ""
+              ).trim();
+              const fixedCount = countWords(fixedText);
+              if (
+                fixedText &&
+                ((fixedCount >= minW && fixedCount <= maxW) ||
+                  Math.abs(fixedCount - targetMid) < Math.abs(curWords - targetMid))
+              ) {
+                taskObj.c1_c2_model_answer = fixedText;
+              }
+              break;
+            }
+          }
+        }
+      }
+    }
+
     // 5. Persist Results & Decrement Free Credit
     const { error: updSubErr } = await adminClient
       .from("submissions")
