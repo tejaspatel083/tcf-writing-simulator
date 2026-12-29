@@ -87,7 +87,42 @@ export const Results: React.FC<ResultsProps> = ({
         },
         refreshEntitlements,
       });
-      const evalData = res.ai_feedback as AIEvaluation;
+      const rawEval = res.ai_feedback as any;
+      const activeKeys = (['task1', 'task2', 'task3'] as const).filter((k) =>
+        Boolean(result.answers[k]?.trim())
+      );
+      const evalKeys = activeKeys.length > 0 ? activeKeys : (['task1'] as const);
+      const normalizedTasks: Record<string, any> = rawEval?.tasks || {};
+      if (!rawEval?.tasks) {
+        const allMistakes = Array.isArray(rawEval?.mistakes) ? rawEval.mistakes : [];
+        evalKeys.forEach((k, idx) => {
+          const tNum = k === 'task1' ? 1 : k === 'task2' ? 2 : 3;
+          normalizedTasks[k] = {
+            task_key: k,
+            task_name: k === 'task1' ? 'Tâche 1 : Description / Message' : k === 'task2' ? 'Tâche 2 : Narration / Récit' : 'Tâche 3 : Argumentation',
+            score: rawEval?.overall_score_out_of_20 ?? 0,
+            estimated_level: rawEval?.cefr_level || 'B1',
+            clb_level: rawEval?.estimated_nclc || 'CLB 6',
+            general_feedback: idx === 0 ? (rawEval?.summary_feedback || '') : '',
+            general_feedback_en: idx === 0 ? (rawEval?.summary_feedback || '') : '',
+            mistakes: allMistakes.filter((m: any) => Number(m.task_number || 1) === tNum),
+            c1_c2_model_answer: idx === 0 ? (rawEval?.upgraded_excerpt || '') : '',
+          };
+        });
+      }
+      const evalData: AIEvaluation = rawEval?.tasks
+        ? (rawEval as AIEvaluation)
+        : {
+            id: `eval_${Date.now()}`,
+            created_at: new Date().toISOString(),
+            evaluated_tasks: [...evalKeys],
+            estimated_cefr_level: (rawEval?.cefr_level || 'B1') as any,
+            clb_level: rawEval?.estimated_nclc || 'CLB 6',
+            overall_score: rawEval?.overall_score_out_of_20 ?? 0,
+            overall_feedback: rawEval?.summary_feedback || '',
+            overall_feedback_en: rawEval?.summary_feedback || '',
+            tasks: normalizedTasks,
+          };
       setEvaluation(evalData);
 
       // Decrement free evaluation credit if not Pro
