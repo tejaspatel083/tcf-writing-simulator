@@ -460,6 +460,21 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
     }
 
     if (!hasEvaluatedData) {
+      return {
+        chartData: [
+          { axis: language === 'en' ? 'Grammar' : 'Grammaire', current: 0, target: targetBenchmark, latest: 0, scoreOutOf20: 0, mistakesCount: 0 },
+          { axis: language === 'en' ? 'Spelling' : 'Orthographe', current: 0, target: targetBenchmark, latest: 0, scoreOutOf20: 0, mistakesCount: 0 },
+          { axis: language === 'en' ? 'Conjugation' : 'Conjugaison', current: 0, target: targetBenchmark, latest: 0, scoreOutOf20: 0, mistakesCount: 0 },
+          { axis: language === 'en' ? 'Structure' : 'Structure', current: 0, target: targetBenchmark, latest: 0, scoreOutOf20: 0, mistakesCount: 0 },
+          { axis: language === 'en' ? 'Vocabulary' : 'Vocabulaire', current: 0, target: targetBenchmark, latest: 0, scoreOutOf20: 0, mistakesCount: 0 },
+          { axis: language === 'en' ? 'Coherence' : 'Cohérence', current: 0, target: targetBenchmark, latest: 0, scoreOutOf20: 0, mistakesCount: 0 },
+        ],
+        strengths: [],
+        weaknesses: []
+      };
+    }
+
+    if (!hasEvaluatedData) {
       // Return empty radar data so charts still render their structure for new users
       const emptyAxes = [
         { axis: language === 'en' ? 'Grammar' : 'Grammaire', current: 0, target: targetBenchmark, latest: 0, scoreOutOf20: 0, mistakesCount: 0 },

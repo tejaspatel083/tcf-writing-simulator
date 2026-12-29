@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import { AIEvaluation } from '../types/aiEvaluation';
 import { AIEvaluationView } from '../components/AIEvaluationView';
 import { evaluateTcfSubmissionWithGemini, setGeminiApiKey } from '../services/geminiEvaluator';
+import { invokeEvaluateSubmission } from '../services/evaluateSubmission';
 import { updateStoredSubmission } from '../utils/storage';
 import { updateSubmissionAiFeedback } from '../lib/supabase';
 import { saveEvaluationMistakes } from '../utils/mistakesStorage';
@@ -67,7 +68,24 @@ export const Results: React.FC<ResultsProps> = ({
     setEvalError(null);
 
     try {
-      const evalData = await evaluateTcfSubmissionWithGemini(result);
+      const isUuid = Boolean(
+        result.id &&
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+            result.id
+          )
+      );
+      let evalData: AIEvaluation;
+      if (user?.id && isUuid) {
+        const res = await invokeEvaluateSubmission(result.id!, {
+          onTrialExhausted: () => {
+            if (onNavigateToPricing) onNavigateToPricing();
+          },
+          refreshEntitlements,
+        });
+        evalData = res.ai_feedback as AIEvaluation;
+      } else {
+        evalData = await evaluateTcfSubmissionWithGemini(result);
+      }
       setEvaluation(evalData);
 
       // Decrement free evaluation credit if not Pro

@@ -7,6 +7,8 @@ import { ExamResult, TaskKey } from '../types/exam';
 import { SavedMistake } from '../types/aiEvaluation';
 import { MistakesView } from '../components/MistakesView';
 import { useLanguage } from '../context/LanguageContext';
+import { useEntitlements } from '../hooks/useEntitlements';
+import { invokeEvaluateSubmission } from '../services/evaluateSubmission';
 import { getCandidateSubmissionsAndMistakes } from '../services/userProfilesService';
 import {
   ClipboardList,
@@ -42,6 +44,8 @@ export const MySubmissions: React.FC<MySubmissionsProps> = ({
 }) => {
   const { user, isConfigured } = useAuth();
   const { language, t } = useLanguage();
+  const { isFrozen, refreshEntitlements } = useEntitlements();
+  const [evaluatingSubId, setEvaluatingSubId] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<'exams' | 'mistakes'>(initialTab);
   const [submissions, setSubmissions] = useState<ExamResult[]>([]);
@@ -188,7 +192,9 @@ export const MySubmissions: React.FC<MySubmissionsProps> = ({
             </span>
             <div>
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                {language === 'en' ? 'My Submissions' : 'Mes Soumissions'}
+                {activeTab === 'mistakes'
+                  ? (language === 'en' ? 'My Mistakes' : 'Mes Fautes')
+                  : (language === 'en' ? 'My Submissions' : 'Mes Soumissions')}
               </h1>
               <p className="text-xs text-slate-500 mt-0.5">
                 {language === 'en'
@@ -579,6 +585,7 @@ export const MySubmissions: React.FC<MySubmissionsProps> = ({
             onMistakesChange={setMistakes}
             onStartExam={onStartNewExam}
             onGoToExams={() => setActiveTab('exams')}
+            isFrozen={isFrozen}
           />
         </div>
       )}

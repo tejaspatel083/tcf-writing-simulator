@@ -8,7 +8,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onFeedbackClick }) => {
   const [isTermsOpen, setIsTermsOpen] = useState(false);
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <>
@@ -42,6 +42,11 @@ export const Footer: React.FC<FooterProps> = ({ onFeedbackClick }) => {
                   <span>{t('Remerciements & Feedback')}</span>
                 </button>
               )}
+          <p className="text-[11px] text-slate-400 text-center">
+            {language === 'en'
+              ? 'Independent practice simulator — not affiliated with France Éducation international (FEI) or IRCC. Submissions are stored securely for your personal review and AI feedback.'
+              : 'Simulateur d’entraînement indépendant — non affilié à France Éducation international (FEI) ni à IRCC. Vos rédactions sont stockées de manière sécurisée pour votre suivi personnel et l’évaluation IA.'}
+          </p>
 
               <button
                 type="button"

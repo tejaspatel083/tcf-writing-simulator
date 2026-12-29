@@ -62,6 +62,16 @@ export const Simulator: React.FC<SimulatorProps> = ({
     task2: '',
     task3: ''
   });
+
+  // R-06: Always warn before leaving/reloading during an active exam
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, []);
   const [isFinishModalOpen, setIsFinishModalOpen] = useState<boolean>(false);
 
   const initialDurationMinutes = isPracticeMode ? (durationMinutes || 15) : 60;
