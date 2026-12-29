@@ -10,7 +10,7 @@ import { getSupabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { AIEvaluation } from '../types/aiEvaluation';
 import { AIEvaluationView } from '../components/AIEvaluationView';
-import { evaluateTcfSubmissionWithGemini, setGeminiApiKey } from '../services/geminiEvaluator';
+import { setGeminiApiKey } from '../services/geminiEvaluator';
 import { invokeEvaluateSubmission } from '../services/evaluateSubmission';
 import { updateStoredSubmission } from '../utils/storage';
 import { updateSubmissionAiFeedback } from '../lib/supabase';
@@ -74,18 +74,20 @@ export const Results: React.FC<ResultsProps> = ({
             result.id
           )
       );
-      let evalData: AIEvaluation;
-      if (user?.id && isUuid) {
-        const res = await invokeEvaluateSubmission(result.id!, {
-          onTrialExhausted: () => {
-            if (onNavigateToPricing) onNavigateToPricing();
-          },
-          refreshEntitlements,
-        });
-        evalData = res.ai_feedback as AIEvaluation;
-      } else {
-        evalData = await evaluateTcfSubmissionWithGemini(result);
+      if (!user?.id || !isUuid) {
+        throw new Error(
+          language === 'en'
+            ? 'Please sign in to run AI evaluation.'
+            : 'Veuillez vous connecter pour lancer l’évaluation IA.'
+        );
       }
+      const res = await invokeEvaluateSubmission(result.id!, {
+        onTrialExhausted: () => {
+          if (onNavigateToPricing) onNavigateToPricing();
+        },
+        refreshEntitlements,
+      });
+      const evalData = res.ai_feedback as AIEvaluation;
       setEvaluation(evalData);
 
       // Decrement free evaluation credit if not Pro

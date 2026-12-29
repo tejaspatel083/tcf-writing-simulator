@@ -927,33 +927,7 @@ export const Home: React.FC<HomeProps> = ({
                   }
 
                   try {
-                    let storedMistakes = getStoredMistakes();
-                    if ((!storedMistakes || storedMistakes.length === 0) && user?.id) {
-                      const client = getSupabase();
-                      if (client) {
-                        const { data: dbMistakes } = await client
-                          .from('mistakes')
-                          .select('id, category, original_text, corrected_text, explanation, task_number, submission_id, created_at')
-                          .eq('user_id', user.id)
-                          .eq('mastered', false)
-                          .limit(50);
-                        if (dbMistakes && dbMistakes.length > 0) {
-                          storedMistakes = dbMistakes.map((m: any) => ({
-                            id: m.id,
-                            category: m.category || 'Grammaire',
-                            original_text: m.original_text || '',
-                            corrected_text: m.corrected_text || '',
-                            explanation: m.explanation || '',
-                            task_key: m.task_number === 2 ? 'task2' : m.task_number === 3 ? 'task3' : 'task1',
-                            task_name: `Tâche ${m.task_number || 1}`,
-                            submission_id: m.submission_id,
-                            exam_title: '',
-                            date: m.created_at ? new Date(m.created_at).toLocaleDateString() : '',
-                            timestamp: m.created_at ? new Date(m.created_at).getTime() : Date.now(),
-                          }));
-                        }
-                      }
-                    }
+                    const storedMistakes = getStoredMistakes();
                     if (storedMistakes && storedMistakes.length > 0) {
                       setCurrentMistakes(storedMistakes);
                       setIsMistakesModalOpen(true);
