@@ -91,7 +91,11 @@ export const Results: React.FC<ResultsProps> = ({
       const activeKeys = (['task1', 'task2', 'task3'] as const).filter((k) =>
         Boolean(result.answers[k]?.trim())
       );
-      const evalKeys = activeKeys.length > 0 ? activeKeys : (['task1'] as const);
+      const evalKeys = !result.isPracticeMode
+        ? (['task1', 'task2', 'task3'] as const)
+        : activeKeys.length > 0
+          ? activeKeys
+          : (['task1'] as const);
       const normalizedTasks: Record<string, any> = rawEval?.tasks || {};
       if (!rawEval?.tasks) {
         const allMistakes = Array.isArray(rawEval?.mistakes) ? rawEval.mistakes : [];
