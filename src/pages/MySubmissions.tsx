@@ -448,7 +448,7 @@ export const MySubmissions: React.FC<MySubmissionsProps> = ({
                             </div>
                           </td>
                           <td className="py-3.5 px-3.5">
-                            {isPract && !activeTasksList.includes('task1') ? (
+                            {(isPract && !activeTasksList.includes('task1')) || (Array.isArray(sub.aiEvaluation?.evaluated_tasks) && sub.aiEvaluation.evaluated_tasks.length > 0 && sub.aiEvaluation.evaluated_tasks.length < 3 && !sub.aiEvaluation.evaluated_tasks.includes('task1')) ? (
                               <span className="text-slate-400 text-xs font-mono">—</span>
                             ) : (
                               <span
@@ -463,7 +463,7 @@ export const MySubmissions: React.FC<MySubmissionsProps> = ({
                             )}
                           </td>
                           <td className="py-3.5 px-3.5">
-                            {isPract && !activeTasksList.includes('task2') ? (
+                            {(isPract && !activeTasksList.includes('task2')) || (Array.isArray(sub.aiEvaluation?.evaluated_tasks) && sub.aiEvaluation.evaluated_tasks.length > 0 && sub.aiEvaluation.evaluated_tasks.length < 3 && !sub.aiEvaluation.evaluated_tasks.includes('task2')) ? (
                               <span className="text-slate-400 text-xs font-mono">—</span>
                             ) : (
                               <span
@@ -478,7 +478,7 @@ export const MySubmissions: React.FC<MySubmissionsProps> = ({
                             )}
                           </td>
                           <td className="py-3.5 px-3.5">
-                            {isPract && !activeTasksList.includes('task3') ? (
+                            {(isPract && !activeTasksList.includes('task3')) || (Array.isArray(sub.aiEvaluation?.evaluated_tasks) && sub.aiEvaluation.evaluated_tasks.length > 0 && sub.aiEvaluation.evaluated_tasks.length < 3 && !sub.aiEvaluation.evaluated_tasks.includes('task3')) ? (
                               <span className="text-slate-400 text-xs font-mono">—</span>
                             ) : (
                               <span
