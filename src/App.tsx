@@ -18,22 +18,41 @@ import { sendSubmissionNotification } from './services/notificationService';
 import { pushLocalEvaluationsToSupabase } from './services/userProfilesService';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { NotFound, Illustration } from './components/ui/not-found';
+import { PricingSection } from './components/PricingSection';
 
 const MainRouter: React.FC = () => {
   const { user, userName, loading, isEmailVerified, signOut, isAdmin, isConfigured } = useAuth();
   const { language, t } = useLanguage();
 
-  const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | '404'>(() => {
+  const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | 'pricing' | '404'>(() => {
     try {
       if (typeof window !== 'undefined') {
         const params = new URLSearchParams(window.location.search);
-        if (params.get('view') === '404' || window.location.pathname.includes('/404') || window.location.hash === '#404') {
+        const hash = window.location.hash.replace(/^#\/?/, '');
+        if (params.get('view') === '404' || window.location.pathname.includes('/404') || hash === '404') {
           return '404';
+        }
+        if (isLocalhost && (params.get('view') === 'pricing' || hash === 'pricing')) {
+          return 'pricing';
+        }
+        if (hash === 'dashboard' || hash === 'feedback' || hash === 'submissions' || hash === 'home') {
+          return hash;
         }
       }
     } catch {}
     return 'home';
   });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (view === 'home' || view === 'dashboard' || view === 'feedback' || view === 'submissions' || (isLocalhost && view === 'pricing')) {
+      const targetHash = `#/${view}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', targetHash);
+      }
+    }
+  }, [view, isLocalhost]);
   const [dashboardTab, setDashboardTab] = useState<'submissions' | 'mistakes' | 'admin'>('submissions');
   const [submissionsTab, setSubmissionsTab] = useState<'exams' | 'mistakes'>('exams');
   const [inspectedUser, setInspectedUser] = useState<{ id?: string; email: string; displayName?: string } | null>(null);
@@ -104,7 +123,9 @@ const MainRouter: React.FC = () => {
       const hasEvaluated = stored.some(
         (s) => s.aiEvaluation && typeof s.aiEvaluation.overall_score === 'number'
       );
-      if (hasEvaluated) {
+      const currentHash = typeof window !== 'undefined' ? window.location.hash.replace(/^#\/?/, '') : '';
+      const hasExplicitRoute = ['dashboard', 'feedback', 'submissions', 'pricing', '404'].includes(currentHash);
+      if (hasEvaluated && !hasExplicitRoute) {
         hasAutoRedirected.current = true;
         setDashboardTab('submissions');
         setView('dashboard');
@@ -121,7 +142,7 @@ const MainRouter: React.FC = () => {
             const hasEvalDb = merged.some(
               (s) => s.aiEvaluation && typeof s.aiEvaluation.overall_score === 'number'
             );
-            if (hasEvalDb && !hasAutoRedirected.current) {
+            if (hasEvalDb && !hasAutoRedirected.current && !hasExplicitRoute) {
               hasAutoRedirected.current = true;
               setDashboardTab('submissions');
               setView('dashboard');
@@ -454,6 +475,7 @@ const MainRouter: React.FC = () => {
       mistakesCount={user ? mistakesCount : 0}
       isMistakesTabActive={view === 'dashboard' && dashboardTab === 'mistakes'}
       onNavigateFeedback={() => setView('feedback')}
+      onNavigatePricing={isLocalhost ? () => setView('pricing') : undefined}
       onStartNewExam={handleGoHome}
       onSignOut={handleSignOut}
       onLoginClick={() => {
@@ -523,6 +545,31 @@ const MainRouter: React.FC = () => {
           onHomeClick={handleGoHome}
           inspectedUser={inspectedUser}
         />
+      )}
+
+      {isLocalhost && view === 'pricing' && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={handleGoHome}
+              className="px-4 py-2 rounded-xl bg-[#e8edf5] border border-white/80 shadow-[3px_3px_8px_#c2cee0,-3px_-3px_8px_#ffffff] text-slate-700 hover:text-indigo-700 text-xs font-bold cursor-pointer transition-all"
+            >
+              ← {t("Retour à l'accueil")}
+            </button>
+          </div>
+          <PricingSection
+            onRequireAuth={() => {
+              setLoginModalBanner({
+                title: language === 'en' ? 'Sign in to continue' : 'Connectez-vous pour continuer',
+                subtitle: language === 'en'
+                  ? 'Sign in or create a free account to activate your study pass.'
+                  : 'Connectez-vous ou créez un compte gratuit pour activer votre forfait.'
+              });
+              setShowLoginModal(true);
+            }}
+          />
+        </div>
       )}
 
       {/* Retake Combination Mistakes Check Modal */}
