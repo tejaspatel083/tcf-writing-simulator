@@ -220,7 +220,9 @@ CRITICAL RULES:
 4. B2-C1 MODEL ANSWERS: For EVERY task in [${evalKeys.join(", ")}] — even if the candidate wrote 0 words — generate a complete, realistic, well-structured B2-C1 model answer in "c1_c2_model_answer" that directly answers that task's prompt, uses natural medium-range B2-C1 vocabulary and sentence structures (accessible and clear, not overly obscure), and STRICTLY obeys the official word-count range:
    - task1: 60 to 120 words
    - task2: 120 to 150 words
-   - task3: 120 to 180 words
+   - task3: 120 to 180 words, written as a single text divided into two clear paragraphs/parts:
+     * Part 1 (40 to 60 words): Present and compare the two opinions from the prompt, paraphrasing them rather than copying from the source material.
+     * Part 2 (80 to 120 words): State your own opinion on the subject and defend your point of view with clear arguments.
 3. Return ONLY valid JSON matching this exact schema:
 {
   "overall_score": 0,
