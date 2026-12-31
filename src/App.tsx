@@ -25,7 +25,7 @@ const MainRouter: React.FC = () => {
   const { language, t } = useLanguage();
 
   const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-  const isPricingLive = true;
+  const isPricingLive = isLocalhost;
   const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | 'pricing' | '404'>(() => {
     try {
       if (typeof window !== 'undefined') {
@@ -477,7 +477,7 @@ const MainRouter: React.FC = () => {
       mistakesCount={user ? mistakesCount : 0}
       isMistakesTabActive={view === 'dashboard' && dashboardTab === 'mistakes'}
       onNavigateFeedback={() => setView('feedback')}
-      onNavigatePricing={() => setView('pricing')}
+      onNavigatePricing={isLocalhost ? () => setView('pricing') : undefined}
       onStartNewExam={handleGoHome}
       onSignOut={handleSignOut}
       onLoginClick={() => {
@@ -549,7 +549,7 @@ const MainRouter: React.FC = () => {
         />
       )}
 
-      {view === 'pricing' && (
+      {isPricingLive && view === 'pricing' && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
           <div className="flex items-center justify-between">
             <button
