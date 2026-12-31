@@ -475,7 +475,7 @@ const MainRouter: React.FC = () => {
       mistakesCount={user ? mistakesCount : 0}
       isMistakesTabActive={view === 'dashboard' && dashboardTab === 'mistakes'}
       onNavigateFeedback={() => setView('feedback')}
-      onNavigatePricing={isLocalhost ? () => setView('pricing') : undefined}
+      {...(isLocalhost ? ({ onNavigatePricing: () => setView('pricing') } as any) : {})}
       onStartNewExam={handleGoHome}
       onSignOut={handleSignOut}
       onLoginClick={() => {
