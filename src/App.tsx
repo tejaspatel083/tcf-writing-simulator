@@ -25,7 +25,23 @@ const MainRouter: React.FC = () => {
   const { language, t } = useLanguage();
 
   const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-  const isPricingLive = isLocalhost || Date.now() >= Date.UTC(2026, 0, 1, 5, 0, 0);
+  const LAUNCH_UTC_MS = Date.UTC(2026, 0, 1, 5, 0, 0);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const isPricingLive = isLocalhost || nowMs >= LAUNCH_UTC_MS;
+
+  useEffect(() => {
+    if (isLocalhost || nowMs >= LAUNCH_UTC_MS) return;
+    const timer = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [isLocalhost, nowMs, LAUNCH_UTC_MS]);
+
+  const formatCountdown = (ms: number) => {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+    return `${hrs}:${mins}:${secs}`;
+  };
   const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | 'pricing' | '404'>(() => {
     try {
       if (typeof window !== 'undefined') {
@@ -34,7 +50,7 @@ const MainRouter: React.FC = () => {
         if (params.get('view') === '404' || window.location.pathname.includes('/404') || hash === '404') {
           return '404';
         }
-        if (isPricingLive && (params.get('view') === 'pricing' || hash === 'pricing')) {
+        if (params.get('view') === 'pricing' || hash === 'pricing') {
           return 'pricing';
         }
         if (hash === 'dashboard' || hash === 'feedback' || hash === 'submissions' || hash === 'home') {
@@ -47,7 +63,7 @@ const MainRouter: React.FC = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (view === 'home' || view === 'dashboard' || view === 'feedback' || view === 'submissions' || (isPricingLive && view === 'pricing')) {
+    if (view === 'home' || view === 'dashboard' || view === 'feedback' || view === 'submissions' || view === 'pricing') {
       const targetHash = `#/${view}`;
       if (window.location.hash !== targetHash) {
         window.history.replaceState(null, '', targetHash);
@@ -477,7 +493,7 @@ const MainRouter: React.FC = () => {
       mistakesCount={user ? mistakesCount : 0}
       isMistakesTabActive={view === 'dashboard' && dashboardTab === 'mistakes'}
       onNavigateFeedback={() => setView('feedback')}
-      {...(isPricingLive ? ({ onNavigatePricing: () => setView('pricing') } as any) : {})}
+      onNavigatePricing={() => setView('pricing')}
       onStartNewExam={handleGoHome}
       onSignOut={handleSignOut}
       onLoginClick={() => {
@@ -549,7 +565,7 @@ const MainRouter: React.FC = () => {
         />
       )}
 
-      {isLocalhost && view === 'pricing' && (
+      {view === 'pricing' && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
           <div className="flex items-center justify-between">
             <button
@@ -560,6 +576,26 @@ const MainRouter: React.FC = () => {
               ← {t("Retour à l'accueil")}
             </button>
           </div>
+          {!isPricingLive ? (
+            <div className="max-w-xl mx-auto rounded-3xl bg-[#e8edf5] border border-white/80 shadow-[8px_8px_20px_#c2cee0,-8px_-8px_20px_#ffffff] p-8 sm:p-10 text-center space-y-4">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+                {language === 'en' ? 'COMING SOON' : 'BIENTÔT DISPONIBLE'}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800">
+                {language === 'en' ? 'Pro Subscriptions Launch Tonight!' : 'Lancement des abonnements Pro ce soir !'}
+              </h2>
+              <p className="text-sm text-slate-600">
+                {language === 'en'
+                  ? 'Unlock unlimited AI evaluations and full TCF Canada writing passes starting at 12:00 AM EST (Jan 1).'
+                  : 'Débloquez les évaluations IA illimitées dès minuit (1er janvier, 00h00 EST).'}
+              </p>
+              <div className="py-4">
+                <div className="inline-block px-6 py-3 rounded-2xl bg-[#e8edf5] shadow-[inset_4px_4px_10px_#c2cee0,inset_-4px_-4px_10px_#ffffff] font-mono text-3xl sm:text-4xl font-extrabold text-indigo-700 tracking-widest">
+                  {formatCountdown(LAUNCH_UTC_MS - nowMs)}
+                </div>
+              </div>
+            </div>
+          ) : (
           <PricingSection
             onRequireAuth={() => {
               setLoginModalBanner({
@@ -571,6 +607,7 @@ const MainRouter: React.FC = () => {
               setShowLoginModal(true);
             }}
           />
+          )}
         </div>
       )}
 
