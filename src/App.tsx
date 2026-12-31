@@ -464,7 +464,7 @@ const MainRouter: React.FC = () => {
 
   return (
     <AppLayout
-      currentView={view}
+      currentView={view as any}
       subtitle={getLayoutSubtitle()}
       combinationTitle={getLayoutComboTitle()}
       onNavigateHome={handleGoHome}
