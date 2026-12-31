@@ -271,13 +271,15 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
                     onClick={() => setShowProfileModal(true)}
                     open={sidebarOpen}
                   />
-                  <SidebarOption
-                    Icon={Sparkles}
-                    title={language === 'en' ? 'Subscription' : 'Forfaits'}
-                    isSelected={currentView === 'pricing'}
-                    onClick={() => handleNav(onNavigatePricing || (() => { window.location.hash = '#pricing'; }))}
-                    open={sidebarOpen}
-                  />
+                  {onNavigatePricing && (
+                    <SidebarOption
+                      Icon={Sparkles}
+                      title={language === 'en' ? 'Subscription' : 'Forfaits'}
+                      isSelected={currentView === 'pricing'}
+                      onClick={() => handleNav(onNavigatePricing)}
+                      open={sidebarOpen}
+                    />
+                  )}
                   <SidebarOption
                     Icon={MessageSquare}
                     title={t('Feedback')}
@@ -303,13 +305,15 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
                     onClick={() => (onLoginClick ? onLoginClick() : onNavigateHome())}
                     open={sidebarOpen}
                   />
-                  <SidebarOption
-                    Icon={Sparkles}
-                    title={language === 'en' ? 'Subscription' : 'Forfaits'}
-                    isSelected={currentView === 'pricing'}
-                    onClick={() => handleNav(onNavigatePricing || (() => { window.location.hash = '#pricing'; }))}
-                    open={sidebarOpen}
-                  />
+                  {onNavigatePricing && (
+                    <SidebarOption
+                      Icon={Sparkles}
+                      title={language === 'en' ? 'Subscription' : 'Forfaits'}
+                      isSelected={currentView === 'pricing'}
+                      onClick={() => handleNav(onNavigatePricing)}
+                      open={sidebarOpen}
+                    />
+                  )}
                   <SidebarOption
                     Icon={MessageSquare}
                     title={t('Feedback')}
@@ -397,7 +401,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
             {/* Right-side utilities */}
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               {/* Entitlement Status Pill */}
-              {user && (
+              {user && onNavigatePricing && (
                 <button
                   type="button"
                   onClick={() => setShowSubscriptionModal(true)}
