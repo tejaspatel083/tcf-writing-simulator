@@ -496,7 +496,7 @@ export const MySubmissions: React.FC<MySubmissionsProps> = ({
                             {sub.aiEvaluation ? (
                               (() => {
                                 const evaluatedCountTask = sub.aiEvaluation.evaluated_tasks?.length || (isPract ? activeTasksList.length : 3);
-                                const isSingle = evaluatedCountTask === 1;
+                                const isSingle = evaluatedCountTask < 3;
                                 const lvl = sub.aiEvaluation.estimated_cefr_level;
                                 const clb = sub.aiEvaluation.clb_level;
                                 const displayLevel = clb && lvl ? `${clb} (${lvl})` : (clb || lvl);
