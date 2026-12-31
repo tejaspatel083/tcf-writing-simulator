@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useEntitlements } from '../hooks/useEntitlements';
 import { UserProfileModal } from './UserProfileModal';
 import { DeviceRecommendationModal } from './DeviceRecommendationModal';
 import {
@@ -20,10 +21,11 @@ import {
   Menu,
   X,
   LucideIcon,
-  ClipboardList
+  ClipboardList,
+  Sparkles
 } from 'lucide-react';
 
-export type AppView = 'home' | 'dashboard' | 'simulator' | 'results' | 'feedback' | 'submissions' | '404';
+export type AppView = 'home' | 'dashboard' | 'simulator' | 'results' | 'feedback' | 'submissions' | 'pricing' | '404';
 
 interface AppLayoutProps {
   currentView: AppView;
@@ -38,6 +40,7 @@ interface AppLayoutProps {
   mistakesCount?: number;
   isMistakesTabActive?: boolean;
   onNavigateFeedback: () => void;
+  onNavigatePricing?: () => void;
   onStartNewExam?: () => void;
   onSignOut: () => void;
   onLoginClick?: () => void;
@@ -62,6 +65,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   mistakesCount,
   isMistakesTabActive,
   onNavigateFeedback,
+  onNavigatePricing,
   onStartNewExam,
   onSignOut,
   onLoginClick,
@@ -74,7 +78,21 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 }) => {
   const { user, userName, isAdmin } = useAuth();
   const { language, setLanguage, t } = useLanguage();
+  const { isPro, daysRemaining, freeEvaluationsRemaining, planTier, proExpiresAt } = useEntitlements();
   const [showProfileModal, setShowProfileModal] = useState<boolean>(false);
+  const [showSubscriptionModal, setShowSubscriptionModal] = useState<boolean>(false);
+  const [dismissedExpiryNotice, setDismissedExpiryNotice] = useState<boolean>(false);
+  const [checkoutSuccessPlan, setCheckoutSuccessPlan] = useState<string | null>(() => {
+    try {
+      if (typeof window !== 'undefined') {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('checkout') === 'success') {
+          return params.get('plan') || 'pro';
+        }
+      }
+    } catch {}
+    return null;
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   // Persist sidebar locked open state
@@ -254,6 +272,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
                     open={sidebarOpen}
                   />
                   <SidebarOption
+                    Icon={Sparkles}
+                    title={language === 'en' ? 'Subscription' : 'Forfaits'}
+                    isSelected={currentView === 'pricing'}
+                    onClick={() => handleNav(onNavigatePricing || (() => { window.location.hash = '#pricing'; }))}
+                    open={sidebarOpen}
+                  />
+                  <SidebarOption
                     Icon={MessageSquare}
                     title={t('Feedback')}
                     isSelected={currentView === 'feedback'}
@@ -276,6 +301,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
                     title={t('Se connecter')}
                     isSelected={false}
                     onClick={() => (onLoginClick ? onLoginClick() : onNavigateHome())}
+                    open={sidebarOpen}
+                  />
+                  <SidebarOption
+                    Icon={Sparkles}
+                    title={language === 'en' ? 'Subscription' : 'Forfaits'}
+                    isSelected={currentView === 'pricing'}
+                    onClick={() => handleNav(onNavigatePricing || (() => { window.location.hash = '#pricing'; }))}
                     open={sidebarOpen}
                   />
                   <SidebarOption
@@ -364,6 +396,26 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 
             {/* Right-side utilities */}
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              {/* Entitlement Status Pill */}
+              {user && (
+                <button
+                  type="button"
+                  onClick={() => setShowSubscriptionModal(true)}
+                  className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                    isPro
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                      : freeEvaluationsRemaining > 0
+                      ? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
+                      : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
+                  }`}
+                  title={language === 'en' ? 'View study passes' : 'Voir les forfaits'}
+                >
+                  {isPro
+                    ? `Pro Pass (${daysRemaining} ${language === 'en' ? 'days left' : 'j restants'})`
+                    : `${freeEvaluationsRemaining} / 5 ${language === 'en' ? 'free evaluations left' : 'évals gratuites'}`}
+                </button>
+              )}
+
               {/* Language Switcher */}
               <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs font-bold">
                 <button
@@ -465,6 +517,38 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 
           {/* Children View Content */}
           <main className={`flex-1 min-w-0 ${currentView === 'simulator' ? 'h-full overflow-hidden' : 'pb-24 lg:pb-16'}`}>
+            {isPro && !isAdmin && daysRemaining !== null && daysRemaining <= 7 && !dismissedExpiryNotice && (
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+                <div className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+                  <span>
+                    ⚠️{" "}
+                    {language === 'en'
+                      ? `Your Pro Pass expires in ${daysRemaining} day(s) (${proExpiresAt ? new Date(proExpiresAt).toLocaleDateString() : ''}). Renew now to keep unlimited AI evaluations and Mistake Bank access.`
+                      : `Votre forfait Pro expire dans ${daysRemaining} jour(s) (${proExpiresAt ? new Date(proExpiresAt).toLocaleDateString() : ''}). Renouvelez maintenant pour conserver l'accès illimité.`}
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (onNavigatePricing) handleNav(onNavigatePricing);
+                        else window.location.hash = '#pricing';
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs shadow-xs cursor-pointer"
+                    >
+                      {language === 'en' ? 'Renew Pass' : 'Renouveler'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDismissedExpiryNotice(true)}
+                      className="p-1 text-amber-700 hover:text-amber-950 cursor-pointer"
+                      aria-label="Dismiss"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
             {children}
           </main>
         </div>
@@ -723,8 +807,184 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         onSignOut={onSignOut}
       />
 
+      {/* Subscription Account Details Modal */}
+      {showSubscriptionModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4"
+          onClick={() => setShowSubscriptionModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-[24px] bg-[#e8edf5] p-6 text-slate-800 shadow-[10px_10px_28px_#b8c6db,-10px_-10px_28px_#ffffff] border border-white/80 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200/70 pb-3">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-blue-600" />
+                <h3 className="text-base font-black text-slate-900">
+                  {language === 'en' ? 'Subscription & Pass Details' : 'Détails de votre forfait'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSubscriptionModal(false)}
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/60 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="rounded-2xl bg-[#e8edf5] p-4 shadow-[inset_2px_2px_6px_#c2cee0,inset_-2px_-2px_6px_#ffffff] space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  {language === 'en' ? 'Current Plan' : 'Forfait actuel'}
+                </span>
+                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                  isPro ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'
+                }`}>
+                  {isAdmin
+                    ? 'Admin Unlimited'
+                    : isPro
+                    ? 'PRO PASS'
+                    : 'Free Tier'}
+                </span>
+              </div>
+              <p className="text-xs font-semibold text-slate-700">
+                {isAdmin
+                  ? (language === 'en' ? 'Unlimited Pro access (Admin)' : 'Accès Pro illimité (Admin)')
+                  : isPro && proExpiresAt
+                  ? `${language === 'en' ? 'Expires on' : 'Expire le'} ${new Date(proExpiresAt).toLocaleDateString()} (${daysRemaining} ${language === 'en' ? 'days left' : 'jours restants'})`
+                  : `${freeEvaluationsRemaining} / 5 ${language === 'en' ? 'free AI evaluations remaining' : 'évaluations IA gratuites restantes'}`}
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-xs font-bold text-slate-700">
+                {language === 'en' ? "What's included:" : 'Inclus dans votre accès :'}
+              </p>
+              <ul className="space-y-1.5 text-xs text-slate-600">
+                {(isPro
+                  ? [
+                      language === 'en' ? 'Unlimited AI evaluations & NCLC breakdowns' : 'Évaluations IA et scores NCLC illimités',
+                      language === 'en' ? 'Live Mistake Bank & mastery tracking' : 'Carnet de fautes et suivi de maîtrise',
+                      language === 'en' ? 'Live Analytics Dashboard & full history' : 'Tableau de bord analytique complet',
+                      language === 'en' ? 'One-time pass (no auto-renewal)' : 'Forfait sans renouvellement automatique',
+                    ]
+                  : [
+                      language === 'en' ? 'Unlimited 60-min full exam & single-task practice' : 'Simulateur d’examen 60 min illimité',
+                      language === 'en' ? '5 free AI evaluations & NCLC scores' : '5 évaluations IA gratuites',
+                      language === 'en' ? 'Mistake Bank & Dashboard active for 5 evals' : 'Carnet de fautes actif pour 5 évaluations',
+                      language === 'en' ? 'Read-only mode after 5 free evaluations' : 'Mode lecture seule après 5 évaluations',
+                    ]
+                ).map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowSubscriptionModal(false)}
+                className="px-4 py-2 rounded-xl bg-[#e8edf5] border border-white/80 shadow-[3px_3px_8px_#c2cee0,-3px_-3px_8px_#ffffff] text-xs font-bold text-slate-700 cursor-pointer"
+              >
+                {language === 'en' ? 'Close' : 'Fermer'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowSubscriptionModal(false);
+                  if (onNavigatePricing) {
+                    handleNav(onNavigatePricing);
+                  } else {
+                    window.location.hash = '#pricing';
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-md cursor-pointer"
+              >
+                {isPro
+                  ? (language === 'en' ? 'View Passes' : 'Voir les forfaits')
+                  : (language === 'en' ? 'Upgrade Pass' : 'Passer à Pro')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Device Recommendation Modal (Prompt for laptop/desktop on mobile/tab) */}
       <DeviceRecommendationModal />
+
+      {/* Checkout Success & Congratulations Modal */}
+      {checkoutSuccessPlan && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-xs p-4"
+          onClick={() => {
+            setCheckoutSuccessPlan(null);
+            window.history.replaceState({}, '', window.location.pathname);
+          }}
+        >
+          <div
+            className="w-full max-w-md rounded-[24px] bg-[#e8edf5] p-6 text-slate-800 shadow-[10px_10px_28px_#b8c6db,-10px_-10px_28px_#ffffff] border border-white/80 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="text-center space-y-1.5">
+              <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-2xl shadow-md">
+                🎉
+              </div>
+              <h3 className="text-lg font-black text-slate-900">
+                {language === 'en' ? 'Congratulations! Pass Activated' : 'Félicitations ! Forfait activé'}
+              </h3>
+              <p className="text-xs text-slate-600">
+                {language === 'en'
+                  ? 'Thank you for your purchase. Your Pro access is now active!'
+                  : 'Merci pour votre achat. Votre accès Pro est maintenant actif !'}
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#e8edf5] p-4 shadow-[inset_2px_2px_6px_#c2cee0,inset_-2px_-2px_6px_#ffffff] space-y-1.5 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-slate-500 uppercase tracking-wider">
+                  {language === 'en' ? 'Added Pass' : 'Forfait ajouté'}
+                </span>
+                <span className="font-extrabold text-blue-700">
+                  {checkoutSuccessPlan === 'pass-1m'
+                    ? '1 Month Pass (+30 days)'
+                    : checkoutSuccessPlan === 'pass-3m'
+                    ? '3 Months Pass (+90 days)'
+                    : checkoutSuccessPlan === 'pass-6m'
+                    ? '6 Months Pass (+180 days)'
+                    : checkoutSuccessPlan === 'pass-1y'
+                    ? '1 Year Pass (+365 days)'
+                    : 'Pro Pass'}
+                </span>
+              </div>
+              {isPro && proExpiresAt && (
+                <div className="flex items-center justify-between pt-1 border-t border-slate-200/70">
+                  <span className="font-bold text-slate-500 uppercase tracking-wider">
+                    {language === 'en' ? 'Total Access' : 'Accès total'}
+                  </span>
+                  <span className="font-bold text-emerald-700">
+                    {daysRemaining} {language === 'en' ? 'days left' : 'jours restants'} ({new Date(proExpiresAt).toLocaleDateString()})
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCheckoutSuccessPlan(null);
+                window.history.replaceState({}, '', window.location.pathname);
+              }}
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer"
+            >
+              {language === 'en' ? 'Start Practicing →' : 'Commencer à pratiquer →'}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

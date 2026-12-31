@@ -25,6 +25,7 @@ const MainRouter: React.FC = () => {
   const { language, t } = useLanguage();
 
   const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const isPricingLive = isLocalhost || Date.now() >= Date.UTC(2026, 0, 1, 5, 0, 0);
   const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | 'pricing' | '404'>(() => {
     try {
       if (typeof window !== 'undefined') {
@@ -33,7 +34,7 @@ const MainRouter: React.FC = () => {
         if (params.get('view') === '404' || window.location.pathname.includes('/404') || hash === '404') {
           return '404';
         }
-        if (isLocalhost && (params.get('view') === 'pricing' || hash === 'pricing')) {
+        if (isPricingLive && (params.get('view') === 'pricing' || hash === 'pricing')) {
           return 'pricing';
         }
         if (hash === 'dashboard' || hash === 'feedback' || hash === 'submissions' || hash === 'home') {
@@ -46,13 +47,13 @@ const MainRouter: React.FC = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (view === 'home' || view === 'dashboard' || view === 'feedback' || view === 'submissions' || (isLocalhost && view === 'pricing')) {
+    if (view === 'home' || view === 'dashboard' || view === 'feedback' || view === 'submissions' || (isPricingLive && view === 'pricing')) {
       const targetHash = `#/${view}`;
       if (window.location.hash !== targetHash) {
         window.history.replaceState(null, '', targetHash);
       }
     }
-  }, [view, isLocalhost]);
+  }, [view, isPricingLive]);
   const [dashboardTab, setDashboardTab] = useState<'submissions' | 'mistakes' | 'admin'>('submissions');
   const [submissionsTab, setSubmissionsTab] = useState<'exams' | 'mistakes'>('exams');
   const [inspectedUser, setInspectedUser] = useState<{ id?: string; email: string; displayName?: string } | null>(null);
@@ -476,7 +477,7 @@ const MainRouter: React.FC = () => {
       mistakesCount={user ? mistakesCount : 0}
       isMistakesTabActive={view === 'dashboard' && dashboardTab === 'mistakes'}
       onNavigateFeedback={() => setView('feedback')}
-      {...(isLocalhost ? ({ onNavigatePricing: () => setView('pricing') } as any) : {})}
+      {...(isPricingLive ? ({ onNavigatePricing: () => setView('pricing') } as any) : {})}
       onStartNewExam={handleGoHome}
       onSignOut={handleSignOut}
       onLoginClick={() => {

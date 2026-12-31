@@ -64,6 +64,8 @@ export interface PricingPlanTiltProps {
   /** Id of the plan that starts selected. */
   defaultPlanId?: string;
   onSelect?: (planId: string, selectedCurrency: CurrencyCode) => void;
+  onCheckout?: (planId: string, selectedCurrency: CurrencyCode) => void;
+  checkoutLoading?: boolean;
   className?: string;
 }
 
@@ -137,6 +139,8 @@ function PlanCard({
   selected,
   dim,
   onPick,
+  onCheckout,
+  checkoutLoading,
 }: {
   plan: Plan;
   dir: 1 | -1;
@@ -144,6 +148,8 @@ function PlanCard({
   selected: boolean;
   dim: boolean;
   onPick: () => void;
+  onCheckout?: () => void;
+  checkoutLoading?: boolean;
 }) {
   const reduce = useReducedMotion();
   const mx = useMotionValue(0.5);
@@ -195,8 +201,9 @@ function PlanCard({
 
   return (
     <motion.li
-      className="relative list-none"
+      className="relative list-none cursor-pointer"
       style={{ perspective: 900 }}
+      onClick={onPick}
       onPointerMove={(e) => {
         const b = e.currentTarget.getBoundingClientRect();
         mx.set((e.clientX - b.left) / b.width);
@@ -219,12 +226,12 @@ function PlanCard({
           transformStyle: "preserve-3d",
         }}
         className={cn(
-          "relative flex h-full flex-col overflow-hidden rounded-[22px] bg-[#e8edf5] p-5 text-slate-800 transition-shadow duration-300",
+          "relative flex h-full flex-col overflow-hidden rounded-[22px] p-5 transition-all duration-300",
           selected
-            ? "border border-transparent shadow-[10px_10px_24px_#b8c6db,-10px_-10px_24px_#ffffff]"
+            ? "bg-gradient-to-br from-blue-600 to-indigo-700 text-white border border-blue-400/50 shadow-[10px_10px_24px_#b8c6db,-10px_-10px_24px_#ffffff]"
             : plan.popular
-            ? "border border-indigo-300/60 shadow-[8px_8px_20px_#c2cee0,-8px_-8px_20px_#ffffff]"
-            : "border border-white/80 shadow-[6px_6px_16px_#c2cee0,-6px_-6px_16px_#ffffff]"
+            ? "bg-[#e8edf5] text-slate-800 border border-indigo-300/60 shadow-[8px_8px_20px_#c2cee0,-8px_-8px_20px_#ffffff]"
+            : "bg-[#e8edf5] text-slate-800 border border-white/80 shadow-[6px_6px_16px_#c2cee0,-6px_-6px_16px_#ffffff]"
         )}
       >
         {/* Running light on popular plan, steady ring on selected */}
@@ -242,7 +249,12 @@ function PlanCard({
               animate={reduce ? undefined : { rotate: 360 }}
               transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
             />
-            <span className="absolute inset-[2px] rounded-[20px] bg-[#e8edf5]" />
+            <span
+              className={cn(
+                "absolute inset-[2px] rounded-[20px]",
+                selected ? "bg-gradient-to-br from-blue-600 to-indigo-700" : "bg-[#e8edf5]"
+              )}
+            />
           </span>
         )}
 
@@ -257,10 +269,16 @@ function PlanCard({
         {/* Promo / Popular Badge */}
         {badgeText && (
           <motion.span
-            style={{ transform: "translateZ(40px)", background: GRADIENT }}
+            style={{
+              transform: "translateZ(40px)",
+              background: selected ? "#e2e8f0" : GRADIENT,
+            }}
             animate={reduce || !plan.popular ? undefined : { y: [0, -2, 0] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute right-3 top-0 z-10 inline-flex items-center gap-1 rounded-b-lg px-2.5 py-1 text-[10px] font-bold tracking-wide text-white shadow-md"
+            className={cn(
+              "absolute right-3 top-0 z-10 inline-flex items-center gap-1 rounded-b-lg px-2.5 py-1 text-[10px] font-bold tracking-wide shadow-md",
+              selected ? "text-slate-800" : "text-white"
+            )}
           >
             {plan.popular && <Sparkles aria-hidden className="size-3" />}
             {badgeText}
@@ -268,14 +286,14 @@ function PlanCard({
         )}
 
         <div className="relative pt-2" style={{ transform: "translateZ(26px)" }}>
-          <h3 className="text-base font-extrabold text-slate-900">{plan.name}</h3>
-          <p className="mt-0.5 min-h-[2rem] text-xs text-slate-500">
+          <h3 className={cn("text-base font-extrabold", selected ? "text-white" : "text-slate-900")}>{plan.name}</h3>
+          <p className={cn("mt-0.5 min-h-[2rem] text-xs", selected ? "text-blue-100" : "text-slate-500")}>
             {plan.tagline}
           </p>
 
           {/* Price Row (strikethrough above, main price + duration cleanly aligned) */}
           <div className="mt-3" style={{ transform: "translateZ(22px)" }}>
-            <div className="min-h-[1rem] text-xs font-semibold text-slate-400">
+            <div className={cn("min-h-[1rem] text-xs font-semibold", selected ? "text-blue-200" : "text-slate-400")}>
               {formattedOriginalPrice ? (
                 <span className="line-through">
                   {cfg.symbol}
@@ -286,30 +304,30 @@ function PlanCard({
               )}
             </div>
             <div className="mt-0.5 flex flex-nowrap items-baseline gap-1 whitespace-nowrap">
-              <span className="text-base font-bold text-blue-600">
+              <span className={cn("text-base font-bold", selected ? "text-blue-200" : "text-blue-600")}>
                 {cfg.symbol}
               </span>
-              <span className="text-3xl font-black tracking-tight text-slate-900">
+              <span className={cn("text-3xl font-black tracking-tight", selected ? "text-white" : "text-slate-900")}>
                 <Roll dir={dir} value={formattedPrice} />
               </span>
-              <span className="ml-1 text-xs font-semibold text-slate-500">
+              <span className={cn("ml-1 text-xs font-semibold", selected ? "text-blue-100" : "text-slate-500")}>
                 {periodSuffix}
               </span>
             </div>
           </div>
 
           {/* Billing Subtext */}
-          <div className="mt-1.5 min-h-[2.4rem] text-[11px] leading-snug text-slate-600">
+          <div className={cn("mt-1.5 min-h-[2.4rem] text-[11px] leading-snug", selected ? "text-blue-100" : "text-slate-600")}>
             {isFree ? (
               <span>{plan.billingSubtext || "Free forever • No card required"}</span>
             ) : (
               <>
                 <span>
-                  <strong className="text-slate-800">One-time payment</strong> •
+                  <strong className={selected ? "text-white" : "text-slate-800"}>One-time payment</strong> •
                   Stops after {durationLabel} (no auto-renew)
                 </span>
                 {currencyCode !== "CAD" && (
-                  <span className="mt-0.5 block text-[10px] font-semibold text-indigo-600">
+                  <span className={cn("mt-0.5 block text-[10px] font-semibold", selected ? "text-blue-200" : "text-indigo-600")}>
                     Converted estimate • Charged in CAD at checkout
                   </span>
                 )}
@@ -320,7 +338,7 @@ function PlanCard({
 
         {/* Features List */}
         <ul
-          className="relative mt-4 flex-1 space-y-2.5 text-[12.5px] text-slate-700"
+          className={cn("relative mt-4 flex-1 space-y-2.5 text-[12.5px]", selected ? "text-blue-50" : "text-slate-700")}
           style={{ transform: "translateZ(14px)" }}
         >
           {plan.features.map((f, i) => (
@@ -333,8 +351,11 @@ function PlanCard({
               transition={{ delay: 0.1 + i * 0.05 }}
             >
               <span
-                className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full text-white shadow-xs"
-                style={{ background: GRADIENT }}
+                className={cn(
+                  "mt-0.5 grid size-4 shrink-0 place-items-center rounded-full shadow-xs",
+                  selected ? "bg-slate-200 text-slate-800" : "text-white"
+                )}
+                style={selected ? undefined : { background: GRADIENT }}
               >
                 <Check aria-hidden className="size-2.5" strokeWidth={3.5} />
               </span>
@@ -346,7 +367,15 @@ function PlanCard({
         {/* CTA Button */}
         <motion.button
           type="button"
-          onClick={onPick}
+          disabled={selected && checkoutLoading}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (selected && onCheckout) {
+              onCheckout();
+            } else {
+              onPick();
+            }
+          }}
           aria-pressed={selected}
           whileTap={reduce ? undefined : { scale: 0.96 }}
           whileHover={reduce ? undefined : { y: -1 }}
@@ -354,15 +383,14 @@ function PlanCard({
           className={cn(
             "relative mt-5 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-xl text-xs sm:text-sm font-bold outline-none transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500",
             selected
-              ? "text-white shadow-md"
-              : "bg-[#e8edf5] text-slate-800 border border-white/80 shadow-[4px_4px_10px_#c2cee0,-4px_-4px_10px_#ffffff] hover:shadow-[inset_2px_2px_6px_#c2cee0,inset_-2px_-2px_6px_#ffffff]"
+              ? "text-white shadow-md hover:brightness-105"
+              : "bg-slate-200/80 text-slate-700 border border-white/80 hover:bg-slate-200"
           )}
         >
           {selected && (
             <motion.span
               layoutId="plan-cta"
-              className="absolute inset-0"
-              style={{ background: GRADIENT }}
+              className="absolute inset-0 bg-emerald-500"
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
             />
           )}
@@ -395,7 +423,13 @@ function PlanCard({
                     />
                   </svg>
                 )}
-                {selected ? "Selected" : plan.cta ?? "Choose plan"}
+                {selected
+                  ? isFree
+                    ? "Start free"
+                    : checkoutLoading
+                    ? "Redirecting..."
+                    : "Checkout →"
+                  : plan.cta ?? "Choose plan"}
               </motion.span>
             </AnimatePresence>
           </span>
@@ -515,6 +549,8 @@ export function PricingPlanTilt({
   subtitle = "Launch Offer • One-time payment • No auto-renewal",
   defaultPlanId = "pass-3m",
   onSelect,
+  onCheckout,
+  checkoutLoading = false,
   className,
 }: PricingPlanTiltProps) {
   const [internalCurrency, setInternalCurrency] =
@@ -602,6 +638,10 @@ export function PricingPlanTilt({
             selected={selectedId === plan.id}
             dim={selectedId !== plan.id}
             onPick={() => handlePick(plan.id)}
+            onCheckout={
+              onCheckout ? () => onCheckout(plan.id, activeCurrency) : undefined
+            }
+            checkoutLoading={checkoutLoading}
           />
         ))}
       </ul>

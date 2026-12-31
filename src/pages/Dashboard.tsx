@@ -10,6 +10,7 @@ import { DashboardAnalytics } from '../components/DashboardAnalytics';
 import { DashboardBentoLayout } from '../components/DashboardBentoLayout';
 import { getStoredMistakes, mergeMistakesFromSubmissions } from '../utils/mistakesStorage';
 import { useLanguage } from '../context/LanguageContext';
+import { useEntitlements } from '../hooks/useEntitlements';
 import { mapScoreToTcfCanadaLevels } from '../services/geminiEvaluator';
 import { getCandidateSubmissionsAndMistakes } from '../services/userProfilesService';
 
@@ -37,6 +38,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
 }) => {
   const { user, userName, isConfigured, isAdmin } = useAuth();
   const { language } = useLanguage();
+  const { isFrozen } = useEntitlements();
+  const [analyticsModeFilter, setAnalyticsModeFilter] = useState<'all' | 'full_exam' | 'single_task'>('all');
   const [submissions, setSubmissions] = useState<ExamResult[]>([]);
   const [mistakes, setMistakes] = useState<SavedMistake[]>([]);
   const [, setLoading] = useState<boolean>(true);
@@ -321,9 +324,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
           onMistakesChange={setMistakes}
           onStartExam={onStartNewExam}
           onGoToExams={() => setActiveTab('submissions')}
+          isFrozen={isFrozen}
         />
       ) : (
         <div className="space-y-6 min-w-0">
+          {isFrozen && (
+            <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900 shadow-2xs">
+              {language === 'en'
+                ? 'Free trial evaluations used (5/5). Upgrade to a pass to evaluate new submissions and sync live updates.'
+                : 'Évaluations gratuites utilisées (5/5). Passez à un forfait pour évaluer de nouveaux devoirs et synchroniser vos progrès.'}
+            </div>
+          )}
           {/* Main Bento Layout (Direct view, no accordion dropdown, bento format only) */}
           <DashboardBentoLayout
             userName={inspectedUser ? (inspectedUser.displayName || inspectedUser.email.split('@')[0]) : userName}
@@ -342,12 +353,42 @@ export const Dashboard: React.FC<DashboardProps> = ({
           />
 
           {/* Performance Analytics & Progress Visualizations (Score Progress & Competency Radar Graph) */}
-          <DashboardAnalytics
-            submissions={submissions}
-            mistakes={mistakes}
-            onStartNewExam={onStartNewExam}
-            onViewSubmission={onViewSubmission}
-          />
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1 rounded-xl bg-[#e8edf5] p-1 shadow-[inset_2px_2px_5px_#c2cee0,inset_-2px_-2px_5px_#ffffff]">
+                {(
+                  [
+                    { key: 'all', label: language === 'en' ? 'All' : 'Tous' },
+                    { key: 'full_exam', label: language === 'en' ? 'Full Exam' : 'Examen complet' },
+                    { key: 'single_task', label: language === 'en' ? 'Single Task' : 'Tâche unique' },
+                  ] as const
+                ).map((pill) => (
+                  <button
+                    key={pill.key}
+                    type="button"
+                    onClick={() => setAnalyticsModeFilter(pill.key)}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      analyticsModeFilter === pill.key
+                        ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {pill.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <DashboardAnalytics
+              submissions={submissions.filter((s) => {
+                if (analyticsModeFilter === 'full_exam') return !s.isPracticeMode;
+                if (analyticsModeFilter === 'single_task') return Boolean(s.isPracticeMode);
+                return true;
+              })}
+              mistakes={mistakes}
+              onStartNewExam={onStartNewExam}
+              onViewSubmission={onViewSubmission}
+            />
+          </div>
         </div>
       )}
     </div>
