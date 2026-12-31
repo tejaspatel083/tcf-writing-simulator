@@ -403,8 +403,8 @@ OUTPUT RFC 8259 JSON SCHEMA:
         const timeoutId = setTimeout(() => controller.abort(), 28000);
 
         try {
-          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${currentKey}`;
-          const response = await fetch(apiUrl, {
+          throw new Error('Direct client-side Gemini evaluation is disabled. Use the evaluate-submission Edge Function.');
+          const response = await fetch('', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
