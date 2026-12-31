@@ -125,7 +125,8 @@ const MainRouter: React.FC = () => {
       );
       const currentHash = typeof window !== 'undefined' ? window.location.hash.replace(/^#\/?/, '') : '';
       const hasExplicitRoute = ['dashboard', 'feedback', 'submissions', 'pricing', '404'].includes(currentHash);
-      if (hasEvaluated && !hasExplicitRoute) {
+      if (view !== 'home' || hasExplicitRoute) return;
+      if (hasEvaluated) {
         hasAutoRedirected.current = true;
         setDashboardTab('submissions');
         setView('dashboard');
@@ -142,7 +143,7 @@ const MainRouter: React.FC = () => {
             const hasEvalDb = merged.some(
               (s) => s.aiEvaluation && typeof s.aiEvaluation.overall_score === 'number'
             );
-            if (hasEvalDb && !hasAutoRedirected.current && !hasExplicitRoute) {
+            if (hasEvalDb && !hasAutoRedirected.current && !hasExplicitRoute && view === 'home') {
               hasAutoRedirected.current = true;
               setDashboardTab('submissions');
               setView('dashboard');
