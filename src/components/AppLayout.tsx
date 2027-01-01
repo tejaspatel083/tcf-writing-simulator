@@ -837,6 +837,24 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
               </button>
             </div>
 
+            {isPro && (
+              <div className="flex justify-center">
+                <img
+                  src={`${import.meta.env.BASE_URL}badges/${
+                    (daysRemaining ?? 0) > 200
+                      ? 'pass-1y.jpg'
+                      : (daysRemaining ?? 0) > 100
+                        ? 'pass-6m.jpg'
+                        : (daysRemaining ?? 0) > 35
+                          ? 'pass-3m.jpg'
+                          : 'pass-1m.jpg'
+                  }`}
+                  alt="Active Pro Pass Badge"
+                  className="w-28 h-28 rounded-2xl object-cover shadow-[4px_4px_12px_#c2cee0,-4px_-4px_12px_#ffffff] border border-white/80"
+                />
+              </div>
+            )}
+
             <div className="rounded-2xl bg-[#e8edf5] p-4 shadow-[inset_2px_2px_6px_#c2cee0,inset_-2px_-2px_6px_#ffffff] space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">

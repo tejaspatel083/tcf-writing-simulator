@@ -25,7 +25,7 @@ const MainRouter: React.FC = () => {
   const { language, t } = useLanguage();
 
   const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-  const isPricingLive = isLocalhost;
+  const isPricingLive = true;
   const [view, setView] = useState<'home' | 'simulator' | 'results' | 'dashboard' | 'feedback' | 'submissions' | 'pricing' | '404'>(() => {
     try {
       if (typeof window !== 'undefined') {
@@ -477,7 +477,7 @@ const MainRouter: React.FC = () => {
       mistakesCount={user ? mistakesCount : 0}
       isMistakesTabActive={view === 'dashboard' && dashboardTab === 'mistakes'}
       onNavigateFeedback={() => setView('feedback')}
-      onNavigatePricing={isLocalhost ? () => setView('pricing') : undefined}
+      onNavigatePricing={() => setView('pricing')}
       onStartNewExam={handleGoHome}
       onSignOut={handleSignOut}
       onLoginClick={() => {
