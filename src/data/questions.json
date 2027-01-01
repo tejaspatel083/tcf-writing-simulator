@@ -14606,5 +14606,129 @@
         }
       }
     ]
+  },
+  "2027": {
+    "Janvier": [
+      {
+        "combination": 898,
+        "combinationNumber": 1,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous voulez changer la décoration de votre appartement (meubles, peinture, objets, etc.). Vous écrivez un message à un(e) ami(e). Vous lui décrivez votre projet et vous lui demandez de vous aider.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "\"Ecole De Musique !\nCours Gratuits, Concerts, Jeux.\nRendez-Vous Vendredi, À partir de 9 Heures\"\nVous avez participé à cet évènement. Vous écrivez à vos amis pour raconter votre\nexpérience et vous donnez votre opinion sur cette journée.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Faut-il faire ses courses dans des petits magasins ou dans des supermarchés ?",
+            "title": "Faut-il faire ses courses dans des petits magasins ou dans des supermarchés ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Le supermarché est très pratique ; on y trouve une grande variété de produits, tous à portée de main. Vous pouvez garer votre voiture dans le parking et faire le tour des rayons pour acheter tout ce dont vous avez besoin : fruits, légumes, fromages, viandes, boissons... De plus, les supermarchés offrent plusieurs marques pour un même produit, tout en proposant régulièrement des promotions et des remises.",
+            "document2": "ASSOCIATION POUR LA SAUVEGARDE DES PETITS COMMERCES\nLe défi « Février sans supermarché » a été créé pour limiter la superpuissance des supermarchés et, par conséquent, permettre aux petits commerces de survivre et de réaliser des chiffres d'affaires plus conséquents. Ce défi consiste à boycotter les supermarchés pendant une durée d'un mois, en faisant toutes ses courses dans les épiceries de quartier. Le client aura tout à gagner : il bénéficiera non seulement de produits frais de meilleure qualité, mais aura également l'opportunité de papoter avec les voisins."
+          }
+        }
+      },
+      {
+        "combination": 899,
+        "combinationNumber": 2,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous allez passer un an en France. Vous cherchez un logement. Vous envoyez un courriel à un(e) ami(e) pour demander de l’aide. Vous donnez toutes les informations nécessaires (dates, personnes, budget, type de logement, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous rentrez d’un voyage à l’étranger. Vous écrivez à un(e) ami(e) francophone. Vous lui racontez comment s’est passé votre séjour. Vous lui expliquez pourquoi vous avez aimé le pays pour lui donner envie de le découvrir.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "Parler de sa vie privée sur les réseaux sociaux : bonne ou mauvaise idée ?",
+            "title": "Parler de sa vie privée sur les réseaux sociaux : bonne ou mauvaise idée ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Pour les parents d’adolescents, le partage sur Internet de tous les événements de la vie privée, importants ou banals, ressemble à un mauvais rêve. Ils trouvent leurs enfants naïfs car ils se montrent sur Internet en donnant des informations personnelles qui pourraient un jour avoir des conséquences graves, par exemple influencer un futur employeur ou être utilisées contre eux. Cela pourrait aussi mettre leur identité en danger si quelqu’un avait l’idée d’utiliser les détails de leur vie privée avec une intention malhonnête.",
+            "document2": "Nous vivons dans une société numérique où rien n’est caché. Les réseaux sur Internet (sociaux, professionnels, …) permettent à tout le monde de consulter nos informations personnelles et suivre nos activités quotidiennes. Pour quelqu’un qui maîtrise ces outils, ils deviennent la source de belles et nombreuses opportunités. C’est un moyen, par exemple, de se faire connaître. À l’aide d’articles, d’images ou de commentaires, chacun peut se présenter sur le Net et ainsi mettre en valeur sa personnalité, son travail ou ses compétences."
+          }
+        }
+      },
+      {
+        "combination": 900,
+        "combinationNumber": 3,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous partez bientôt en voyage. Vous écrivez un message à un(e) ami(e) pour l’inviter à vous accompagner. Vous lui présentez votre projet (destination, dates, transport, activités, etc.).",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Un site Internet francophone demande à ses lecteurs comment les gens occupent leur temps libre dans leur pays. Vous écrivez un article pour présenter les loisirs des habitants de votre pays et expliquer pourquoi ils les apprécient.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L’amitié ou la famille : qu’est-ce qui compte le plus ?",
+            "title": "L’amitié ou la famille : qu’est-ce qui compte le plus ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Sophie, 38 ans : « Pour moi, la famille passe avant tout. Mes amis sont importants, bien sûr, mais ils vont et viennent au fil de la vie : on déménage, on change de travail et on se perd de vue. Ma famille, elle, est toujours là. Quand j’ai perdu mon emploi l’année dernière, ce sont mes parents et ma sœur qui m’ont aidée, sans rien demander en retour. Avec eux, je n’ai pas besoin de faire semblant. C’est pourquoi je consacre la plupart de mon temps libre à ma famille. »",
+            "document2": "Mehdi, 27 ans : « On ne choisit pas sa famille, mais on choisit ses amis. Mes amis partagent mes passions, mes idées et ma façon de voir la vie. Avec eux, je peux parler de tout, même de sujets que je n’ose pas aborder avec mes parents. Depuis que j’ai quitté mon pays pour mes études, ce sont eux qui sont devenus ma deuxième famille. Pour moi, l’amitié est un lien aussi fort que le sang, et parfois même plus solide. »"
+          }
+        }
+      },
+      {
+        "combination": 901,
+        "combinationNumber": 4,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous avez récemment déménagé dans une nouvelle ville. Invitez votre ami(e) à venir passer les vacances chez vous.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "\"Que pensez-vous de l’installation d’une télévision dans la chambre ?\"\n\nPartagez votre avis dans un article de blog.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L'organisation des événements sportifs",
+            "title": "L'organisation des événements sportifs",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "L’État devrait organiser de grands événements sportifs comme les Jeux Olympiques, la Coupe du Monde ou la Coupe d’Afrique. Ces compétitions sont des occasions uniques de mettre en valeur notre culture et d’attirer l’attention du monde entier. Elles favorisent aussi l’économie en créant des emplois et en modernisant les infrastructures, ce qui profite à long terme à toute la population.",
+            "document2": "Il faut dire que ces grands événements sportifs représentent des dépenses considérables pour l’État. Au lieu d’investir dans des compétitions coûteuses, je pense que les fonds publics devraient être prioritairement alloués à des secteurs essentiels comme la santé et l’éducation. De plus, de nombreux pays ayant accueilli ces événements se sont retrouvés endettés, sans bénéfices réels pour leurs citoyens."
+          }
+        }
+      },
+      {
+        "combination": 902,
+        "combinationNumber": 5,
+        "tasks": {
+          "task1": {
+            "instruction": "Vous souhaitez louer un appartement pour vos vacances du 15 au 22 juillet. Vous écrivez au propriétaire pour vous présenter, lui préciser les dates et le nombre de personnes, lui demander des informations (prix, équipements, situation du logement) et savoir si l’appartement est disponible.",
+            "minWords": 60,
+            "maxWords": 120
+          },
+          "task2": {
+            "instruction": "Vous tenez un blog sur la vie professionnelle. Vous rédigez un article pour présenter le métier que vous aimez : vous expliquez en quoi il consiste, pourquoi il vous plaît, les qualités qu’il demande et vous donnez des conseils à ceux qui voudraient l’exercer.",
+            "minWords": 120,
+            "maxWords": 150
+          },
+          "task3": {
+            "instruction": "L’agriculture en ville : pour ou contre ?",
+            "title": "L’agriculture en ville : pour ou contre ?",
+            "minWords": 120,
+            "maxWords": 180,
+            "document1": "Nadia, 34 ans, membre d’un jardin communautaire : « Depuis trois ans, je cultive des tomates, des herbes et des courgettes sur un terrain partagé au cœur de mon quartier. Pour moi, l’agriculture en ville est une vraie solution d’avenir. D’abord, elle permet de manger des légumes frais, cultivés à quelques mètres de chez soi, sans transport ni emballage. Ensuite, elle rapproche les gens : au jardin, je rencontre des voisins de tous les âges et de toutes les origines, et nous échangeons nos conseils et nos récoltes. Enfin, les potagers et les toits verts rafraîchissent les villes, attirent les insectes et les oiseaux et rendent nos quartiers plus agréables. Les villes doivent encourager ces projets au lieu de tout bétonner. »",
+            "document2": "Marc, 52 ans, agriculteur : « Je comprends l’enthousiasme pour les jardins urbains, mais soyons réalistes : la ville n’est pas faite pour produire de la nourriture. Les sols y sont souvent pollués, l’air est chargé de gaz d’échappement et l’espace coûte cher. Un potager sur un toit ne nourrira jamais une famille toute l’année ; c’est un loisir, pas une véritable agriculture. Pendant ce temps, les terrains disponibles en ville manquent pour construire des logements, dont les habitants ont réellement besoin. Produire des aliments, c’est notre métier, en campagne, avec de vraies terres et de vraies machines. Plutôt que d’investir dans des fermes de quartier, il vaudrait mieux soutenir les agriculteurs locaux et améliorer les marchés de producteurs en ville. »"
+          }
+        }
+      }
+    ]
   }
 }
