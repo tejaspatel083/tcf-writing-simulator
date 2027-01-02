@@ -18,7 +18,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   onRequireAuth,
 }) => {
   const { user, isAdmin } = useAuth();
-  const { isPro, daysRemaining, proExpiresAt, planTier } = useEntitlements();
+  const { isPro, daysRemaining, proExpiresAt, planTier, freeEvaluationsRemaining } = useEntitlements();
   const [selectedPass, setSelectedPass] = useState<{
     planId: string;
     currency: CurrencyCode;
@@ -109,6 +109,66 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
   return (
     <div className="w-full space-y-4">
+      {user && (
+        <div
+          className={`w-full rounded-2xl bg-[#e8edf5] shadow-[4px_4px_12px_#c2cee0,-4px_-4px_12px_#ffffff] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 ${
+            !isPro
+              ? 'border border-white/80'
+              : (daysRemaining ?? 0) > 200
+                ? 'border-2 border-yellow-500'
+                : (daysRemaining ?? 0) > 100
+                  ? 'border-2 border-slate-400'
+                  : (daysRemaining ?? 0) > 35
+                    ? 'border-2 border-amber-600'
+                    : 'border-2 border-blue-500'
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            {isPro ? (
+              <img
+                src={`${import.meta.env.BASE_URL}badges/${
+                  (daysRemaining ?? 0) > 200
+                    ? 'pass-1y.jpg'
+                    : (daysRemaining ?? 0) > 100
+                      ? 'pass-6m.jpg'
+                      : (daysRemaining ?? 0) > 35
+                        ? 'pass-3m.jpg'
+                        : 'pass-1m.jpg'
+                }`}
+                alt="Active Pro Pass"
+                className="w-20 h-20 rounded-2xl object-cover shadow-[4px_4px_10px_#c2cee0,-4px_-4px_10px_#ffffff] border border-white/80"
+              />
+            ) : (
+              <div className="w-20 h-20 rounded-2xl bg-[#e8edf5] shadow-[4px_4px_10px_#c2cee0,-4px_-4px_10px_#ffffff] border border-white/80 flex flex-col items-center justify-center text-slate-600">
+                <span className="text-xs font-extrabold uppercase tracking-wider">Free</span>
+                <span className="text-[11px] font-bold text-slate-400">Plan</span>
+              </div>
+            )}
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Current Subscription
+              </p>
+              <p className="text-sm font-extrabold text-slate-900">
+                {isPro
+                  ? `Pro Pass (${(daysRemaining ?? 0) > 200 ? '1 Year' : (daysRemaining ?? 0) > 100 ? '6 Months' : (daysRemaining ?? 0) > 35 ? '3 Months' : '1 Month'})`
+                  : `Free Plan (${planTier || 'free'})`}
+              </p>
+            </div>
+          </div>
+          <div className="text-right">
+            {isPro ? (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                {daysRemaining} days left{proExpiresAt ? ` · Expires ${new Date(proExpiresAt).toLocaleDateString()}` : ''}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                {freeEvaluationsRemaining} / 5 free AI evaluations left
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
       <PricingPlanTilt
         plans={TCF_PRICING_PLANS}
         currency={selectedPass.currency}
